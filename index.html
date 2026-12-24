@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#510620">
+
+<title>Dealer Rewards | Scratch & Win</title>
+
+<style>
+
+/* ==============================
+   BASIC SETTINGS
+============================== */
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  display:grid;
+  place-items:center;
+  color:#ffe8b5;
+  font:1rem system-ui,sans-serif;
+  background:#43051c;
+}
+
+/* ==============================
+   FESTIVAL BACKGROUND
+============================== */
+
+.scene{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+
+  background:
+  radial-gradient(
+    ellipse at 50% 95%,
+    #be2641,
+    transparent 65%
+  ),
+  radial-gradient(
+    ellipse at 50% 45%,
+    #a10f3c,
+    #630728 65%,
+    #320217
+  );
+}
+
+.side{
+  position:absolute;
+  inset:0 auto 0 0;
+  width:max(0px,50% - 255px);
+}
+
+.right{
+  left:auto;
+  right:0;
+  transform:scaleX(-1);
+}
+
+/* ==============================
+   GOLDEN DECORATION
+============================== */
+
+.garland{
+  width:100%;
+  position:absolute;
+  top:0;
+  left:0;
+}
+
+.flower{
+  position:absolute;
+  width:134%;
+  left:-33%;
+  top:52%;
+  transform:translateY(-50%);
+  color:#ffc864;
+  opacity:.32;
+}
+
+/* ==============================
+   LIVE DIYA
+============================== */
+
+.lamp{
+  position:absolute;
+  width:min(55%,235px);
+  left:14%;
+  bottom:4%;
+  filter:drop-shadow(
+    0 14px 10px #2f001c80
+  );
+}
+
+.fire{
+  transform-origin:100px 104px;
+
+  filter:drop-shadow(
+    0 0 9px #ffb319
+  );
+
+  animation:
+  burn 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes burn{
+
+  to{
+    transform:
+    skewX(4deg)
+    scale(.94,1.07);
+  }
+
+}
+
+/* ==============================
+   ANIMATED GOLDEN STARS
+============================== */
+
+.spark{
+  position:absolute;
+  color:#ffe09a;
+  text-shadow:0 0 9px #ffb949;
+
+  animation:
+  shine 3s infinite alternate ease-in-out;
+}
+
+@keyframes shine{
+
+  from{
+    opacity:.18;
+  }
+
+  to{
+    opacity:.95;
+  }
+
+}
+
+/* ==============================
+   MAIN CONTAINER
+============================== */
+
+main{
+  position:relative;
+  width:min(510px,95vw);
+  text-align:center;
+}
+
+/* ==============================
+   WELCOME SCREEN
+============================== */
+
+.welcome{
+  padding:20px 8px;
+  text-shadow:0 3px 12px #530019;
+}
+
+.welcome svg{
+  width:116px;
+
+  filter:drop-shadow(
+    0 4px 14px #ffbb3855
+  );
+}
+
+.welcome b{
+  display:block;
+  font-size:.8rem;
+  letter-spacing:3px;
+  margin-top:18px;
+}
+
+h1{
+  margin:14px 0;
+  color:#fff7e3;
+  letter-spacing:-.04em;
+
+  font:
+  bold clamp(2rem,10vw,4.3rem)
+  Georgia,serif;
+}
+
+em{
+  color:#ffcf69;
+}
+
+p{
+  max-width:355px;
+  line-height:1.6;
+  text-wrap:balance;
+  margin:0 auto;
+  color:#ffe7dd;
+}
+
+/* ==============================
+   GOOGLE FORM GOLDEN FRAME
+============================== */
+
+.frame{
+  display:none;
+  padding:4px;
+  border-radius:29px;
+
+  background:linear-gradient(
+    130deg,
+    #ac631b,
+    #fff7bd 23%,
+    #d49336 50%,
+    #fff2ac 78%,
+    #b46e1d
+  );
+
+  box-shadow:
+    0 0 0 5px #560928,
+    0 0 0 6px #ffd67785,
+    0 20px 65px #28001499;
+}
+
+iframe{
+  display:block;
+  width:100%;
+  border:0;
+  border-radius:25px;
+  background:#fbf5ef;
+
+  height:calc(100vh - 88px);
+
+  height:clamp(
+    360px,
+    100dvh - 88px,
+    1000px
+  );
+}
+
+/* ==============================
+   OPEN FORM BUTTON
+============================== */
+
+a{
+  display:inline-block;
+  color:inherit;
+  font-size:.9rem;
+  text-underline-offset:4px;
+  margin-top:10px;
+  padding:12px;
+}
+
+main:not(.ready) a{
+
+  background:linear-gradient(
+    #fff1ba,
+    #f7bb4c
+  );
+
+  border-radius:35px;
+  color:#5d0823;
+  text-decoration:none;
+  font-weight:700;
+  padding:15px 28px;
+
+  box-shadow:
+  0 5px 20px #41051f55;
+}
+
+a:hover{
+  filter:brightness(1.1);
+}
+
+.ready .welcome{
+  display:none;
+}
+
+.ready .frame{
+  display:block;
+}
+
+/* ==============================
+   MOBILE RESPONSIVE DESIGN
+============================== */
+
+@media(max-width:760px){
+
+  .side{
+    width:50%;
+  }
+
+  .flower{
+    width:155%;
+    top:50%;
+    opacity:.13;
+  }
+
+  .spark:nth-child(even){
+    display:none;
+  }
+
+  .garland{
+    height:58px;
+  }
+
+  .lamp{
+    width:61px;
+    left:auto;
+    right:-30px;
+    top:3px;
+  }
+
+  .right .lamp{
+    display:none;
+  }
+
+  main{
+    margin-top:60px;
+    width:calc(100% - 28px);
+    max-width:510px;
+  }
+
+  iframe{
+    height:calc(100vh - 135px);
+
+    height:clamp(
+      340px,
+      100dvh - 135px,
+      1000px
+    );
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  .fire,
+  .spark{
+    animation:none;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FESTIVAL BACKGROUND -->
+
+<div class="scene" aria-hidden="true">
+
+<div class="side">
+
+<!-- GOLDEN LIGHTS -->
+
+<svg
+  class="garland"
+  viewBox="0 0 400 150"
+  preserveAspectRatio="none"
+  fill="none"
+  stroke="#ffda82">
+
+  <path
+    d="M-5 -4 Q200 190 405 -4
+       M-5 -9 Q200 132 405 -9"
+    opacity=".7"/>
+
+  <path
+    d="M-5 -4 Q200 190 405 -4"
+    stroke="#fff3af"
+    stroke-width="6"
+    stroke-linecap="round"
+    stroke-dasharray=".1 23"
+    style="filter:drop-shadow(0 0 5px orange)"/>
+
+  <path
+    d="M96 68v28
+       M200 93v30
+       M304 68v28"/>
+
+  <path
+    fill="#ffdd85"
+    d="M96 90l5 10-5 10-5-10z
+       M200 112l7 14-7 14-7-14z
+       M304 90l5 10-5 10-5-10z"/>
+
+</svg>
+
+<!-- GOLDEN MANDALA -->
+
+<svg
+  class="flower"
+  viewBox="-200 -200 400 400"
+  fill="none"
+  stroke="currentColor">
+
+  <circle r="78"/>
+  <circle r="83"/>
+  <circle r="152"/>
+
+  <circle
+    r="159"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-dasharray=".1 8.22"/>
+
+</svg>
+
+<!-- LIVE DIYA DESIGN -->
+
+<svg class="lamp" viewBox="0 0 200 180">
+
+<defs>
+
+  <radialGradient id="glow">
+
+    <stop
+      stop-color="#ffcf50"
+      stop-opacity=".68"/>
+
+    <stop
+      offset="1"
+      stop-color="#ff8400"
+      stop-opacity="0"/>
+
+  </radialGradient>
+
+  <linearGradient id="metal">
+
+    <stop stop-color="#b84c09"/>
+
+    <stop
+      offset=".35"
+      stop-color="#fff1a6"/>
+
+    <stop
+      offset=".7"
+      stop-color="#f99c17"/>
+
+    <stop
+      offset="1"
+      stop-color="#a94408"/>
+
+  </linearGradient>
+
+</defs>
+
+<circle
+  cx="100"
+  cy="77"
+  r="77"
+  fill="url(#glow)"/>
+
+<path
+  fill="url(#metal)"
+  d="M81 146h38l15 17H66z"/>
+
+<path
+  fill="url(#metal)"
+  d="M14 106Q30 157 100 157T186 106Z"/>
+
+<path
+  fill="#b51e34"
+  d="M23 112Q100 134 177 112Q100 187 23 112"/>
+
+<ellipse
+  cx="100"
+  cy="106"
+  rx="85"
+  ry="13"
+  fill="#82102b"
+  stroke="url(#metal)"
+  stroke-width="4"/>
+
+<ellipse
+  cx="100"
+  cy="108"
+  rx="67"
+  ry="7"
+  fill="#ff9a18"/>
+
+<path
+  d="M49 125Q100 159 151 125"
+  fill="none"
+  stroke="#ffe68e"
+  stroke-width="4"
+  stroke-linecap="round"
+  stroke-dasharray=".1 9"/>
+
+<g class="fire">
+
+  <path
+    fill="#ffac18"
+    d="M104 33C96 60 56 95 100 107C138 99 102 62 104 33"/>
+
+  <path
+    fill="#fffee0"
+    d="M100 64Q73 102 100 106Q123 104 100 64"/>
+
+</g>
+
+</svg>
+
+</div>
+</div>
+
+<!-- MAIN WEBSITE -->
+
+<main>
+
+<!-- WELCOME SCREEN -->
+
+<section class="welcome">
+
+<svg
+  viewBox="0 0 112 100"
+  fill="url(#metal)"
+  aria-hidden="true">
+
+  <path
+    d="M18 38H94V53H18Z
+       M23 57H89V88H23Z"/>
+
+  <path
+    stroke="#7c0a2a"
+    stroke-width="11"
+    d="M56 38V88"/>
+
+  <path
+    fill="none"
+    stroke="#ffdb7e"
+    stroke-width="5"
+    d="M56 39Q17 30 33 15Q45 6 56 39Q67 6 79 15Q95 30 56 39Z"/>
+
+  <path
+    fill="#fff1ad"
+    d="M12 9l3 9 7 3-7 3-3 9-3-9-7-3 7-3z
+       M101 60l2 7 6 2-6 2-2 7-2-7-6-2 6-2z"/>
+
+</svg>
+
+<b>DEALER REWARDS · DEMO</b>
+
+<h1>
+  Scratch <em>&amp;</em> Win
+</h1>
+
+<p>
+  Use sample details and photos only.
+  <br>
+  JPG or PNG · Up to 5 MB per photo
+</p>
+
+</section>
+
+<!-- GOOGLE APPS SCRIPT FORM -->
+
+<div class="frame">
+
+  <iframe
+    title="Dealer Scratch & Win form">
+  </iframe>
+
+</div>
+
+<!-- YOUR ORIGINAL WEB APP URL -->
+
+<a
+  target="_blank"
+  rel="noopener noreferrer"
+  href="https://script.google.com/a/macros/ganpatiweb.in/s/AKfycbxs9n2Z3E3ZEr9mnj2d5CyVFQUfUTyq5AErJ8n3v79tU83swmwbYoxF0dDLhvyc3rpvsw/exec">
+
+  Open form in a new tab
+
+</a>
+
+</main>
+
+<script>
+
+/* ==============================
+   GOOGLE WEB APP CONNECTION
+============================== */
+
+const find = s => document.querySelector(s);
+
+const frame = find('iframe');
+
+window.addEventListener('message', e => {
+
+  if(
+    e.data !== 'dealer:ready' ||
+    !e.source
+  ) return;
+
+  const allowedGoogle =
+  /^https:\/\/([a-z0-9-]+-script|script)\.googleusercontent\.com$/;
+
+  if(!allowedGoogle.test(e.origin)){
+    return;
+  }
+
+  let source = e.source;
+
+  while(
+    source &&
+    source !== frame.contentWindow
+  ){
+
+    if(source === source.parent){
+      return;
+    }
+
+    source = source.parent;
+  }
+
+  if(!source) return;
+
+  e.source.postMessage(
+    'dealer:show',
+    e.origin
+  );
+
+  find('main').classList.add('ready');
+
+});
+
+frame.src =
+find('main a').href + '?embed=1';
+
+/* ==============================
+   MANDALA GENERATOR
+============================== */
+
+const scene = find('.scene');
+
+for(let i=0; i<24; i++){
+
+  find('.flower').insertAdjacentHTML(
+    'beforeend',
+
+    `
+    <g transform="rotate(${15*i})">
+
+      <path d="
+        M0 0Q-17 47 0 75Q17 47 0 0
+        M0 84Q-36 115 0 149Q36 115 0 84
+        M0 96Q-21 117 0 137Q21 117 0 96
+        M-20 160Q0 169 0 190Q0 169 20 160
+      "/>
+
+      <circle cy="117" r="3"/>
+      <circle cy="193" r="1.6"/>
+
+    </g>
+    `
+  );
+
+}
+
+/* ==============================
+   RIGHT SIDE DECORATION
+============================== */
+
+const copy =
+find('.side').cloneNode(true);
+
+copy.classList.add('right');
+
+copy.querySelector('defs').remove();
+
+scene.append(copy);
+
+/* ==============================
+   GOLDEN PARTICLE ANIMATION
+============================== */
+
+for(let i=0; i<105; i++){
+
+  const dot =
+  document.createElement('span');
+
+  dot.className = 'spark';
+
+  dot.textContent =
+  i%5 ? '•' : '✦';
+
+  dot.style.cssText = `
+    left:${Math.random()*100}%;
+    top:${Math.random()*100}%;
+    font-size:${6+Math.random()*13}px;
+    animation-delay:-${Math.random()*6}s;
+  `;
+
+  scene.append(dot);
+
+}
+
+</script>
+
+</body>
+</html>
