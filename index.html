@@ -2,710 +2,1804 @@
 <html lang="en">
 
 <head>
+
 <meta charset="UTF-8">
 
 <meta name="viewport"
-      content="width=device-width, initial-scale=1">
+content="width=device-width, initial-scale=1">
 
-<meta name="theme-color" content="#510620">
+<meta name="theme-color" content="#080c22">
 
-<title>Dealer Rewards | Scratch & Win</title>
+<title>New Year 2027 | Scratch & Win</title>
 
 <style>
 
-/* ==============================
-   BASIC SETTINGS
-============================== */
+/* =========================
+   BASIC DESIGN
+========================= */
 
 *{
   box-sizing:border-box;
 }
 
+[hidden]{
+  display:none!important;
+}
+
 body{
   margin:0;
-  min-height:100vh;
-  min-height:100dvh;
-  display:grid;
-  place-items:center;
-  color:#ffe8b5;
-  font:1rem system-ui,sans-serif;
-  background:#43051c;
+  color:#fafaff;
+  background:#06091c;
+  font:16px/1.4 system-ui,sans-serif;
+  color-scheme:dark;
 }
 
-/* ==============================
-   FESTIVAL BACKGROUND
-============================== */
-
-.scene{
+#sky{
   position:fixed;
   inset:0;
-  overflow:hidden;
-  pointer-events:none;
-
-  background:
-  radial-gradient(
-    ellipse at 50% 95%,
-    #be2641,
-    transparent 65%
-  ),
-  radial-gradient(
-    ellipse at 50% 45%,
-    #a10f3c,
-    #630728 65%,
-    #320217
-  );
-}
-
-.side{
-  position:absolute;
-  inset:0 auto 0 0;
-  width:max(0px,50% - 255px);
-}
-
-.right{
-  left:auto;
-  right:0;
-  transform:scaleX(-1);
-}
-
-/* ==============================
-   GOLDEN DECORATION
-============================== */
-
-.garland{
   width:100%;
-  position:absolute;
-  top:0;
-  left:0;
+  height:100%;
+  pointer-events:none;
 }
-
-.flower{
-  position:absolute;
-  width:134%;
-  left:-33%;
-  top:52%;
-  transform:translateY(-50%);
-  color:#ffc864;
-  opacity:.32;
-}
-
-/* ==============================
-   LIVE DIYA
-============================== */
-
-.lamp{
-  position:absolute;
-  width:min(55%,235px);
-  left:14%;
-  bottom:4%;
-  filter:drop-shadow(
-    0 14px 10px #2f001c80
-  );
-}
-
-.fire{
-  transform-origin:100px 104px;
-
-  filter:drop-shadow(
-    0 0 9px #ffb319
-  );
-
-  animation:
-  burn 1.8s ease-in-out infinite alternate;
-}
-
-@keyframes burn{
-
-  to{
-    transform:
-    skewX(4deg)
-    scale(.94,1.07);
-  }
-
-}
-
-/* ==============================
-   ANIMATED GOLDEN STARS
-============================== */
-
-.spark{
-  position:absolute;
-  color:#ffe09a;
-  text-shadow:0 0 9px #ffb949;
-
-  animation:
-  shine 3s infinite alternate ease-in-out;
-}
-
-@keyframes shine{
-
-  from{
-    opacity:.18;
-  }
-
-  to{
-    opacity:.95;
-  }
-
-}
-
-/* ==============================
-   MAIN CONTAINER
-============================== */
 
 main{
   position:relative;
-  width:min(510px,95vw);
+  min-height:100vh;
+  min-height:100svh;
+  margin:auto;
+  width:min(1100px,94%);
+  padding:32px 0;
+
+  display:grid;
+  grid-template-columns:
+  1fr minmax(400px,480px);
+
+  gap:6%;
+  align-items:center;
+}
+
+/* =========================
+   NEW YEAR HEADING
+========================= */
+
+header{
   text-align:center;
+  text-shadow:0 3px 25px #06091c;
 }
 
-/* ==============================
-   WELCOME SCREEN
-============================== */
-
-.welcome{
-  padding:20px 8px;
-  text-shadow:0 3px 12px #530019;
+header small{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  font-size:1rem;
+  color:#ffe09a;
+  letter-spacing:.42em;
+  font-weight:600;
 }
 
-.welcome svg{
-  width:116px;
+header small:before,
+header small:after{
+  content:"";
+  width:14%;
+  height:1px;
 
-  filter:drop-shadow(
-    0 4px 14px #ffbb3855
+  background:linear-gradient(
+    90deg,
+    transparent,
+    #ffd787
   );
 }
 
-.welcome b{
-  display:block;
-  font-size:.8rem;
-  letter-spacing:3px;
-  margin-top:18px;
+header small:after{
+  transform:scaleX(-1);
+}
+
+.year{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font:bold min(14vw,176px)/1 Georgia,serif;
+
+  letter-spacing:-.065em;
+
+  background:linear-gradient(
+    #ffda78,
+    #fff7da 26%,
+    #efad40 68%,
+    #ffebac 86%
+  );
+
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+  text-shadow:none;
+
+  filter:drop-shadow(
+    0 6px 22px #fba43938
+  );
+}
+
+/* =========================
+   NEW YEAR CLOCK
+========================= */
+
+.clock{
+  position:relative;
+  display:inline-block;
+  width:.63em;
+  height:.63em;
+
+  margin:.04em .035em 0 .075em;
+
+  border:.018em solid #ffe3a3;
+  border-radius:50%;
+
+  background:
+  radial-gradient(
+    circle,
+    #101630 59%,
+    transparent 60%
+  ),
+
+  repeating-conic-gradient(
+    #ffd470 0 2deg,
+    #12162c 2deg 30deg
+  );
+
+  box-shadow:
+  0 0 0 3px #ae752f,
+  inset 0 0 0 3px #141530;
+}
+
+.clock:before,
+.clock:after{
+  content:"";
+  position:absolute;
+  bottom:48%;
+  left:48%;
+  width:4%;
+  height:40%;
+  background:#ffe199;
+  border-radius:9px;
+  transform-origin:bottom;
+  transform:rotate(-32deg);
+}
+
+.clock:after{
+  transform:rotate(1deg);
+  height:29%;
 }
 
 h1{
-  margin:14px 0;
-  color:#fff7e3;
-  letter-spacing:-.04em;
-
-  font:
-  bold clamp(2rem,10vw,4.3rem)
-  Georgia,serif;
+  font:normal clamp(36px,5.3vw,70px)/1.1 Georgia,serif;
+  letter-spacing:-.05em;
+  margin:0;
 }
 
 em{
-  color:#ffcf69;
+  color:#ffda83;
+}
+
+/* =========================
+   FORM DESIGN
+========================= */
+
+.panel,
+dialog{
+  border:1px solid #eebd695e;
+  border-radius:26px;
+  padding:26px 30px;
+
+  background:linear-gradient(
+    145deg,
+    #1b2346f7,
+    #0d122bfa 70%
+  );
+
+  box-shadow:
+  0 22px 65px #0006,
+  inset 0 1px #fff2;
+}
+
+.top,
+.row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.top{
+  justify-content:space-between;
+}
+
+h2{
+  font-size:1.35rem;
+  margin:0;
+  font-weight:650;
+  letter-spacing:-.03em;
+}
+
+.badge{
+  font-size:.75rem;
+  letter-spacing:.1em;
+  color:#ffdc8c;
+  border:1px solid #ffda8044;
+  background:#ffce640e;
+  border-radius:7px;
+  padding:4px 9px;
+  font-weight:bold;
 }
 
 p{
-  max-width:355px;
-  line-height:1.6;
-  text-wrap:balance;
-  margin:0 auto;
-  color:#ffe7dd;
+  font-size:.9rem;
+  color:#c5cce1;
+  margin:5px 0;
 }
 
-/* ==============================
-   GOOGLE FORM GOLDEN FRAME
-============================== */
+label,
+.label{
+  display:block;
+  font-size:.9rem;
+  font-weight:550;
+  margin:15px 0 6px;
+}
 
-.frame{
-  display:none;
-  padding:4px;
-  border-radius:29px;
+.box,
+button{
+  font:inherit;
+  border:1px solid #485175;
+  border-radius:12px;
+  min-height:46px;
+  color:inherit;
+  background:#0a1028;
+}
+
+.box{
+  display:flex;
+  align-items:center;
+  color:#ffdb88;
+  padding:0 14px;
+  gap:12px;
+}
+
+.box:focus-within,
+button:focus-visible{
+  outline:2px solid #ffdf96;
+  outline-offset:2px;
+}
+
+input{
+  min-width:0;
+  width:100%;
+  font:inherit;
+  color:white;
+  border:0;
+  background:none;
+  outline:0;
+}
+
+input::placeholder{
+  color:#949db9;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button{
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:9px;
+  font-size:.9rem;
+  font-weight:600;
+  background:#222c50;
+}
+
+button:hover{
+  border-color:#ffd983;
+  background:#2d395e;
+}
+
+button:disabled{
+  opacity:.65;
+  cursor:wait;
+}
+
+svg{
+  width:19px;
+  height:19px;
+  flex:none;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.row button{
+  flex:1;
+}
+
+.row svg{
+  color:#ffe2a7;
+}
+
+.thumb{
+  width:46px;
+  height:46px;
+  object-fit:cover;
+  border:2px solid #8ae4b2;
+  border-radius:10px;
+}
+
+.gold,
+.gold:hover{
+
+  width:100%;
+  margin-top:21px;
+  min-height:51px;
+
+  color:#261807;
+  font-weight:750;
+  font-size:1rem;
 
   background:linear-gradient(
-    130deg,
-    #ac631b,
-    #fff7bd 23%,
-    #d49336 50%,
-    #fff2ac 78%,
-    #b46e1d
+    110deg,
+    #f3b957,
+    #ffebae 49%,
+    #efb655
   );
 
+  border-color:#ffe5a4;
+
   box-shadow:
-    0 0 0 5px #560928,
-    0 0 0 6px #ffd67785,
-    0 20px 65px #28001499;
+  0 5px 24px #f3af3a22;
 }
 
-iframe{
+.gold:hover{
+  filter:brightness(1.06);
+}
+
+#msg{
+  color:#ffbea9;
+  white-space:pre-line;
+}
+
+#msg:not(:empty){
+  margin:12px 0 0;
+}
+
+#msg:empty{
+  margin:0;
+}
+
+/* =========================
+   LIVE CAMERA
+========================= */
+
+dialog{
+  width:min(94%,450px);
+  color:white;
+  padding:18px;
+}
+
+dialog::backdrop{
+  background:#020418dc;
+}
+
+video{
   display:block;
   width:100%;
-  border:0;
-  border-radius:25px;
-  background:#fbf5ef;
-
-  height:calc(100vh - 88px);
-
-  height:clamp(
-    360px,
-    100dvh - 88px,
-    1000px
-  );
+  max-height:62vh;
+  background:#000;
+  border-radius:12px;
+  margin-bottom:15px;
 }
 
-/* ==============================
-   OPEN FORM BUTTON
-============================== */
+/* =========================
+   SCRATCH CARD
+========================= */
 
-a{
-  display:inline-block;
-  color:inherit;
-  font-size:.9rem;
-  text-underline-offset:4px;
-  margin-top:10px;
-  padding:12px;
+#result{
+  text-align:center;
 }
 
-main:not(.ready) a{
-
-  background:linear-gradient(
-    #fff1ba,
-    #f7bb4c
-  );
-
-  border-radius:35px;
-  color:#5d0823;
-  text-decoration:none;
-  font-weight:700;
-  padding:15px 28px;
-
-  box-shadow:
-  0 5px 20px #41051f55;
+.ticket{
+  position:relative;
+  margin:25px 0;
+  background:#fff0cc;
+  color:#442308;
+  border-radius:18px;
+  overflow:hidden;
+  padding:38px 0;
 }
 
-a:hover{
-  filter:brightness(1.1);
-}
-
-.ready .welcome{
-  display:none;
-}
-
-.ready .frame{
+strong{
   display:block;
+  font-size:3.2rem;
 }
 
-/* ==============================
-   MOBILE RESPONSIVE DESIGN
-============================== */
+#foil{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  touch-action:none;
+  cursor:crosshair;
+}
 
-@media(max-width:760px){
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
 
-  .side{
-    width:50%;
-  }
-
-  .flower{
-    width:155%;
-    top:50%;
-    opacity:.13;
-  }
-
-  .spark:nth-child(even){
-    display:none;
-  }
-
-  .garland{
-    height:58px;
-  }
-
-  .lamp{
-    width:61px;
-    left:auto;
-    right:-30px;
-    top:3px;
-  }
-
-  .right .lamp{
-    display:none;
-  }
+@media(max-width:850px){
 
   main{
-    margin-top:60px;
-    width:calc(100% - 28px);
-    max-width:510px;
+    width:min(94%,480px);
+    grid-template-columns:100%;
+    gap:18px;
+    padding:22px 0;
+    align-content:center;
   }
 
-  iframe{
-    height:calc(100vh - 135px);
+  header small{
+    font-size:.78rem;
+  }
 
-    height:clamp(
-      340px,
-      100dvh - 135px,
-      1000px
-    );
+  .year{
+    font-size:80px;
+  }
+
+  h1{
+    font-size:36px;
+  }
+
+  .panel{
+    padding:19px 18px;
+    border-radius:21px;
+  }
+
+  label,
+  .label{
+    margin-top:12px;
+  }
+
+  .gold{
+    margin-top:16px;
   }
 
 }
 
-@media(prefers-reduced-motion:reduce){
+@media(max-width:375px){
 
-  .fire,
-  .spark{
-    animation:none;
+  .panel{
+    padding:16px 12px;
+  }
+
+  .row{
+    gap:6px;
+  }
+
+  button{
+    gap:4px;
+    padding:7px;
+    font-size:.85rem;
+  }
+
+  .gold{
+    font-size:.92rem;
+  }
+
+}
+
+@media(max-width:850px) and (max-height:760px){
+
+  main{
+    padding:12px 0;
+    gap:10px;
+  }
+
+  .year{
+    font-size:56px;
+  }
+
+  h1{
+    font-size:29px;
+  }
+
+  label,
+  .label{
+    margin:9px 0 5px;
   }
 
 }
 
 </style>
+
 </head>
 
 <body>
 
-<!-- FESTIVAL BACKGROUND -->
+<!-- FIREWORKS BACKGROUND -->
 
-<div class="scene" aria-hidden="true">
-
-<div class="side">
-
-<!-- GOLDEN LIGHTS -->
-
-<svg
-  class="garland"
-  viewBox="0 0 400 150"
-  preserveAspectRatio="none"
-  fill="none"
-  stroke="#ffda82">
-
-  <path
-    d="M-5 -4 Q200 190 405 -4
-       M-5 -9 Q200 132 405 -9"
-    opacity=".7"/>
-
-  <path
-    d="M-5 -4 Q200 190 405 -4"
-    stroke="#fff3af"
-    stroke-width="6"
-    stroke-linecap="round"
-    stroke-dasharray=".1 23"
-    style="filter:drop-shadow(0 0 5px orange)"/>
-
-  <path
-    d="M96 68v28
-       M200 93v30
-       M304 68v28"/>
-
-  <path
-    fill="#ffdd85"
-    d="M96 90l5 10-5 10-5-10z
-       M200 112l7 14-7 14-7-14z
-       M304 90l5 10-5 10-5-10z"/>
-
-</svg>
-
-<!-- GOLDEN MANDALA -->
-
-<svg
-  class="flower"
-  viewBox="-200 -200 400 400"
-  fill="none"
-  stroke="currentColor">
-
-  <circle r="78"/>
-  <circle r="83"/>
-  <circle r="152"/>
-
-  <circle
-    r="159"
-    stroke-width="4"
-    stroke-linecap="round"
-    stroke-dasharray=".1 8.22"/>
-
-</svg>
-
-<!-- LIVE DIYA DESIGN -->
-
-<svg class="lamp" viewBox="0 0 200 180">
-
-<defs>
-
-  <radialGradient id="glow">
-
-    <stop
-      stop-color="#ffcf50"
-      stop-opacity=".68"/>
-
-    <stop
-      offset="1"
-      stop-color="#ff8400"
-      stop-opacity="0"/>
-
-  </radialGradient>
-
-  <linearGradient id="metal">
-
-    <stop stop-color="#b84c09"/>
-
-    <stop
-      offset=".35"
-      stop-color="#fff1a6"/>
-
-    <stop
-      offset=".7"
-      stop-color="#f99c17"/>
-
-    <stop
-      offset="1"
-      stop-color="#a94408"/>
-
-  </linearGradient>
-
-</defs>
-
-<circle
-  cx="100"
-  cy="77"
-  r="77"
-  fill="url(#glow)"/>
-
-<path
-  fill="url(#metal)"
-  d="M81 146h38l15 17H66z"/>
-
-<path
-  fill="url(#metal)"
-  d="M14 106Q30 157 100 157T186 106Z"/>
-
-<path
-  fill="#b51e34"
-  d="M23 112Q100 134 177 112Q100 187 23 112"/>
-
-<ellipse
-  cx="100"
-  cy="106"
-  rx="85"
-  ry="13"
-  fill="#82102b"
-  stroke="url(#metal)"
-  stroke-width="4"/>
-
-<ellipse
-  cx="100"
-  cy="108"
-  rx="67"
-  ry="7"
-  fill="#ff9a18"/>
-
-<path
-  d="M49 125Q100 159 151 125"
-  fill="none"
-  stroke="#ffe68e"
-  stroke-width="4"
-  stroke-linecap="round"
-  stroke-dasharray=".1 9"/>
-
-<g class="fire">
-
-  <path
-    fill="#ffac18"
-    d="M104 33C96 60 56 95 100 107C138 99 102 62 104 33"/>
-
-  <path
-    fill="#fffee0"
-    d="M100 64Q73 102 100 106Q123 104 100 64"/>
-
-</g>
-
-</svg>
-
-</div>
-</div>
-
-<!-- MAIN WEBSITE -->
+<canvas id="sky" aria-hidden="true"></canvas>
 
 <main>
 
-<!-- WELCOME SCREEN -->
+<!-- NEW YEAR DESIGN -->
 
-<section class="welcome">
+<header>
 
-<svg
-  viewBox="0 0 112 100"
-  fill="url(#metal)"
-  aria-hidden="true">
+  <small>NEW YEAR</small>
 
-  <path
-    d="M18 38H94V53H18Z
-       M23 57H89V88H23Z"/>
+  <div class="year" aria-label="2027">
+    2<i class="clock"></i>27
+  </div>
 
-  <path
-    stroke="#7c0a2a"
-    stroke-width="11"
-    d="M56 38V88"/>
+  <h1>
+    Scratch <em>&amp;</em> Win
+  </h1>
 
-  <path
-    fill="none"
-    stroke="#ffdb7e"
-    stroke-width="5"
-    d="M56 39Q17 30 33 15Q45 6 56 39Q67 6 79 15Q95 30 56 39Z"/>
+</header>
 
-  <path
-    fill="#fff1ad"
-    d="M12 9l3 9 7 3-7 3-3 9-3-9-7-3 7-3z
-       M101 60l2 7 6 2-6 2-2 7-2-7-6-2 6-2z"/>
+<!-- CUSTOMER FORM -->
 
-</svg>
+<section class="panel">
 
-<b>DEALER REWARDS · DEMO</b>
+<form id="form">
 
-<h1>
-  Scratch <em>&amp;</em> Win
-</h1>
+  <div class="top">
 
-<p>
-  Use sample details and photos only.
-  <br>
-  JPG or PNG · Up to 5 MB per photo
-</p>
+    <h2>Dealer Rewards</h2>
 
-</section>
+    <span class="badge">DEMO</span>
 
-<!-- GOOGLE APPS SCRIPT FORM -->
+  </div>
 
-<div class="frame">
+  <p>Use sample details and photos only.</p>
 
-  <iframe
-    title="Dealer Scratch & Win form">
-  </iframe>
+
+  <!-- DEALER CODE -->
+
+  <label for="code">
+    Dealer Code
+  </label>
+
+  <div class="box">
+
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+
+      <rect
+        x="4"
+        y="10"
+        width="16"
+        height="11"
+        rx="3"
+      />
+
+      <path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/>
+
+    </svg>
+
+    <input
+      id="code"
+      type="password"
+      autocomplete="off"
+      placeholder="Enter dealer code"
+      maxlength="100"
+      required
+    >
+
+  </div>
+
+
+  <!-- CUSTOMER MOBILE -->
+
+  <label for="mobile">
+    Customer Mobile Number
+  </label>
+
+  <div class="box">
+
+    +91
+
+    <input
+      id="mobile"
+      type="tel"
+      inputmode="numeric"
+      pattern="[6-9][0-9]{9}"
+      maxlength="10"
+      placeholder="10-digit mobile number"
+      required
+    >
+
+  </div>
+
+
+  <!-- BILL AMOUNT -->
+
+  <label for="amount">
+    Bill Amount
+  </label>
+
+  <div class="box">
+
+    ₹
+
+    <input
+      id="amount"
+      inputmode="decimal"
+      pattern="[0-9]{1,9}([.][0-9]{1,2})?"
+      placeholder="Enter bill amount"
+      required
+    >
+
+  </div>
+
+
+  <!-- BILL AND ITEM PHOTO -->
+
+  <div id="uploads"></div>
+
+
+  <!-- SUBMIT BUTTON -->
+
+  <button
+    class="gold"
+    id="send"
+    type="submit">
+
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+
+      <path
+        d="M3 8h18v4H3z
+           M5 12v9h14v-9
+           M12 8v13
+           M12 8C2 8 6-3 12 8
+           C18-3 22 8 12 8"
+      />
+
+    </svg>
+
+    <span>Submit &amp; Get Scratch Card</span>
+
+  </button>
+
+  <p role="status" id="msg"></p>
+
+</form>
+
+
+<!-- SCRATCH CARD RESULT -->
+
+<div id="result" hidden>
+
+  <h2 tabindex="-1">
+    Your scratch card
+  </h2>
+
+  <p>
+    Scratch the gold area to reveal your demo reward.
+  </p>
+
+  <div class="ticket" aria-live="polite">
+
+    <div id="prize" aria-hidden="true">
+
+      Demo reward
+
+      <strong></strong>
+
+    </div>
+
+    <canvas
+      id="foil"
+      width="600"
+      height="300">
+    </canvas>
+
+  </div>
+
+  <button class="gold" id="reveal">
+    Reveal reward
+  </button>
+
+  <button class="gold" id="again" hidden>
+    New entry
+  </button>
 
 </div>
 
-<!-- YOUR ORIGINAL WEB APP URL -->
-
-<a
-  target="_blank"
-  rel="noopener noreferrer"
-  href="https://script.google.com/a/macros/ganpatiweb.in/s/AKfycbxs9n2Z3E3ZEr9mnj2d5CyVFQUfUTyq5AErJ8n3v79tU83swmwbYoxF0dDLhvyc3rpvsw/exec">
-
-  Open form in a new tab
-
-</a>
+</section>
 
 </main>
 
+
+<!-- LIVE CAMERA WINDOW -->
+
+<dialog id="camera" aria-label="Take a photo">
+
+  <video autoplay muted playsinline></video>
+
+  <div class="row">
+
+    <button id="cancel">
+      Cancel
+    </button>
+
+    <button id="snap">
+      Take photo
+    </button>
+
+  </div>
+
+</dialog>
+
+
 <script>
 
-/* ==============================
-   GOOGLE WEB APP CONNECTION
-============================== */
+/* =========================
+   GOOGLE WEB APP URL
+========================= */
 
-const find = s => document.querySelector(s);
+const URL_APP =
+"https://script.google.com/a/macros/ganpatiweb.in/s/AKfycbxs9n2Z3E3ZEr9mnj2d5CyVFQUfUTyq5AErJ8n3v79tU83swmwbYoxF0dDLhvyc3rpvsw/exec";
 
-const frame = find('iframe');
 
-window.addEventListener('message', e => {
+const $ = s => document.querySelector(s);
 
-  if(
-    e.data !== 'dealer:ready' ||
-    !e.source
-  ) return;
+const form = $("#form");
 
-  const allowedGoogle =
-  /^https:\/\/([a-z0-9-]+-script|script)\.googleusercontent\.com$/;
+const msg = $("#msg");
 
-  if(!allowedGoogle.test(e.origin)){
+const photos = {};
+
+const cam = $("#camera");
+
+const video = $("video");
+
+let rid = crypto.randomUUID();
+
+let busy = false;
+
+let current;
+
+
+/* =========================
+   CAMERA AND GALLERY ICONS
+========================= */
+
+const cameraIcon = `
+<svg viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M3 7h4l2-3h6l2 3h4v13H3Z"/>
+  <circle cx="12" cy="13" r="4"/>
+</svg>
+`;
+
+const galleryIcon = `
+<svg viewBox="0 0 24 24" aria-hidden="true">
+  <rect x="3" y="3" width="18" height="18" rx="3"/>
+  <path d="m3 17 6-6 5 5 3-3 4 4"/>
+  <circle cx="16" cy="8" r="1.5"/>
+</svg>
+`;
+
+
+/* =========================
+   PHOTO UPLOAD OPTIONS
+========================= */
+
+for (const [key, name] of [
+
+  ["invoice", "Bill"],
+
+  ["item", "Item"]
+
+]) {
+
+  const group = document.createElement("div");
+
+  group.innerHTML = `
+
+    <div class="label">
+      Upload ${name} Photo
+    </div>
+
+    <div
+      class="row"
+      role="group"
+      aria-label="${name} photo">
+
+      <img
+        class="thumb"
+        alt="${name} photo selected"
+        hidden
+      >
+
+      <button type="button">
+        ${cameraIcon}
+        Camera
+      </button>
+
+      <button type="button">
+        ${galleryIcon}
+        Gallery
+      </button>
+
+      <input
+        type="file"
+        accept="image/*"
+        capture="environment"
+        hidden
+      >
+
+      <input
+        type="file"
+        accept="image/*"
+        hidden
+      >
+
+    </div>
+
+  `;
+
+  $("#uploads").append(group);
+
+  const [live, pick] =
+    group.querySelectorAll("input");
+
+  const [take, choose] =
+    group.querySelectorAll("button");
+
+  const thumb =
+    group.querySelector("img");
+
+  photos[key] = {
+    thumb,
+    data: ""
+  };
+
+
+  /* GALLERY BUTTON */
+
+  choose.onclick = () => pick.click();
+
+
+  /* CAMERA BUTTON */
+
+  take.onclick = () => {
+
+    if (
+      "capture" in live &&
+      navigator.maxTouchPoints
+    ) {
+
+      live.click();
+
+    } else if (
+      navigator.mediaDevices?.getUserMedia
+    ) {
+
+      openCamera(key);
+
+    } else {
+
+      live.click();
+
+    }
+
+  };
+
+
+  /* PHOTO SELECTION */
+
+  for (const input of [live, pick]) {
+
+    input.onchange = async () => {
+
+      const file = input.files[0];
+
+      input.value = "";
+
+      if (!file) return;
+
+      photos[key].data = "";
+
+      thumb.hidden = true;
+
+      thumb.removeAttribute("src");
+
+      if (
+
+        file.size > 25 * 1024 * 1024 ||
+
+        !/^image\/(jpeg|png|webp|heic|heif)$/i
+          .test(file.type)
+
+      ) {
+
+        msg.textContent =
+          "Choose a photo up to 25 MB. JPG or PNG works best.";
+
+        return;
+
+      }
+
+      lock(true);
+
+      msg.textContent =
+        "Preparing " +
+        name.toLowerCase() +
+        " photo…";
+
+      const url = URL.createObjectURL(file);
+
+      try {
+
+        const img = new Image();
+
+        img.src = url;
+
+        await img.decode();
+
+        photo(
+          key,
+          img,
+          img.naturalWidth,
+          img.naturalHeight
+        );
+
+      } catch {
+
+        msg.textContent =
+          "Choose a clear JPG or PNG photo.";
+
+      } finally {
+
+        URL.revokeObjectURL(url);
+
+        lock(false);
+
+      }
+
+    };
+
+  }
+
+}
+
+
+/* =========================
+   FORM LOCK
+========================= */
+
+function lock(value) {
+
+  busy = value;
+
+  form
+    .querySelectorAll("input,button")
+    .forEach(el => el.disabled = value);
+
+}
+
+
+/* =========================
+   PHOTO COMPRESSION
+========================= */
+
+function photo(key, source, w, h) {
+
+  if (!w || !h) throw Error();
+
+  const c = document.createElement("canvas");
+
+  const scale = Math.min(
+    1,
+    2000 / Math.max(w, h)
+  );
+
+  c.width = Math.max(
+    1,
+    Math.round(w * scale)
+  );
+
+  c.height = Math.max(
+    1,
+    Math.round(h * scale)
+  );
+
+  const ctx = c.getContext("2d");
+
+  ctx.fillStyle = "white";
+
+  ctx.fillRect(
+    0,
+    0,
+    c.width,
+    c.height
+  );
+
+  ctx.drawImage(
+    source,
+    0,
+    0,
+    c.width,
+    c.height
+  );
+
+  const uri = c.toDataURL(
+    "image/jpeg",
+    0.89
+  );
+
+  if (!uri.startsWith("data:image/jpeg;base64,")) {
+    throw Error();
+  }
+
+  const data = uri.split(",")[1];
+
+  if (data.length > 6990508) {
+    throw Error();
+  }
+
+  const p = photos[key];
+
+  p.data = data;
+
+  p.thumb.src = uri;
+
+  p.thumb.hidden = false;
+
+  rid = crypto.randomUUID();
+
+  msg.textContent = "";
+
+}
+
+
+/* =========================
+   CAMERA CONTROL
+========================= */
+
+function stopCamera() {
+
+  video.srcObject
+    ?.getTracks()
+    .forEach(track => track.stop());
+
+  video.srcObject = null;
+
+}
+
+
+async function openCamera(key) {
+
+  current = key;
+
+  cam.showModal();
+
+  $("#snap").disabled = true;
+
+  try {
+
+    const stream =
+      await navigator.mediaDevices.getUserMedia({
+
+        video: {
+
+          facingMode: {
+            ideal: "environment"
+          },
+
+          width: {
+            ideal: 1920
+          }
+
+        },
+
+        audio: false
+
+      });
+
+    if (!cam.open) {
+
+      stream.getTracks()
+        .forEach(t => t.stop());
+
+      return;
+
+    }
+
+    video.srcObject = stream;
+
+    await video.play();
+
+    $("#snap").disabled = false;
+
+  } catch {
+
+    cam.close();
+
+    stopCamera();
+
+    msg.textContent =
+      "Allow camera access or use Gallery.";
+
+  }
+
+}
+
+
+/* TAKE LIVE PHOTO */
+
+$("#snap").onclick = () => {
+
+  if (!video.videoWidth) return;
+
+  try {
+
+    photo(
+      current,
+      video,
+      video.videoWidth,
+      video.videoHeight
+    );
+
+  } catch {
+
+    msg.textContent =
+      "Please retake the photo.";
+
+  }
+
+  cam.close();
+
+};
+
+
+$("#cancel").onclick = () => cam.close();
+
+cam.onclose = stopCamera;
+
+window.addEventListener(
+  "pagehide",
+  stopCamera
+);
+
+
+form.oninput = e => {
+
+  if (e.target.type !== "file") {
+
+    rid = crypto.randomUUID();
+
+  }
+
+};
+
+
+/* =========================
+   SUBMIT TO GOOGLE SHEET
+========================= */
+
+form.onsubmit = async e => {
+
+  e.preventDefault();
+
+  if (busy) return;
+
+  const payload = {
+
+    rid,
+
+    code: $("#code").value.trim(),
+
+    mobile: $("#mobile").value,
+
+    amount: $("#amount").value,
+
+    invoice: photos.invoice.data,
+
+    item: photos.item.data
+
+  };
+
+
+  if (
+    !payload.code ||
+    !(Number(payload.amount) > 0)
+  ) {
+
+    msg.textContent =
+      "Enter a valid dealer code and bill amount.";
+
+    return;
+
+  }
+
+
+  if (
+    !payload.invoice ||
+    !payload.item
+  ) {
+
+    msg.textContent =
+      "Please add both bill and item photos.";
+
+    return;
+
+  }
+
+
+  lock(true);
+
+  msg.textContent =
+    "Saving your entry…";
+
+
+  const ctl = new AbortController();
+
+  const timer = setTimeout(
+    () => ctl.abort(),
+    60000
+  );
+
+
+  try {
+
+    const res = await fetch(URL_APP, {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "text/plain;charset=UTF-8"
+      },
+
+      body: JSON.stringify(payload),
+
+      signal: ctl.signal,
+
+      credentials: "omit"
+
+    });
+
+
+    if (!res.ok) throw Error();
+
+
+    if (
+      !res.headers
+        .get("content-type")
+        ?.includes("application/json")
+    ) {
+
+      msg.textContent =
+        "Check the Apps Script deployment and access settings.";
+
+      return;
+
+    }
+
+
+    const data = await res.json();
+
+
+    if (!data.ok) {
+
+      msg.textContent =
+        data.error || "Please try again.";
+
+      return;
+
+    }
+
+
+    if (!Number.isFinite(data.reward)) {
+      throw Error();
+    }
+
+
+    form.reset();
+
+
+    for (const p of Object.values(photos)) {
+
+      p.data = "";
+
+      p.thumb.removeAttribute("src");
+
+      p.thumb.hidden = true;
+
+    }
+
+    msg.textContent = "";
+
+    showCard(data.reward);
+
+
+  } catch {
+
+    msg.textContent =
+      "Save not confirmed. Please retry without changing the details.";
+
+  } finally {
+
+    clearTimeout(timer);
+
+    lock(false);
+
+  }
+
+};
+
+
+/* =========================
+   SCRATCH CARD SYSTEM
+========================= */
+
+const foil = $("#foil");
+
+const ctx = foil.getContext("2d");
+
+let drawing = false;
+
+let last;
+
+
+function showCard(reward) {
+
+  form.hidden = true;
+
+  $("#result").hidden = false;
+
+  $("#result p").textContent =
+    "Scratch the gold area to reveal your demo reward.";
+
+  $("#prize strong").textContent =
+    "₹" + reward;
+
+  $("#prize").setAttribute(
+    "aria-hidden",
+    "true"
+  );
+
+  foil.hidden = false;
+
+  $("#reveal").hidden = false;
+
+  $("#again").hidden = true;
+
+
+  ctx.globalCompositeOperation =
+    "source-over";
+
+
+  const g = ctx.createLinearGradient(
+    0,
+    0,
+    600,
+    300
+  );
+
+  [
+    "#e7a438",
+    "#fff3c4",
+    "#dea24a",
+    "#ffdf87"
+  ].forEach((c, i) =>
+    g.addColorStop(i / 3, c)
+  );
+
+
+  ctx.fillStyle = g;
+
+  ctx.fillRect(0, 0, 600, 300);
+
+
+  ctx.strokeStyle = "#79521e";
+
+  ctx.lineWidth = 2;
+
+  ctx.setLineDash([9, 8]);
+
+  ctx.strokeRect(17, 17, 566, 266);
+
+  ctx.setLineDash([]);
+
+
+  ctx.textAlign = "center";
+
+  ctx.font = "bold 44px Georgia";
+
+  ctx.fillStyle = "#482507";
+
+  ctx.fillText(
+    "Scratch here",
+    300,
+    165
+  );
+
+
+  ctx.globalCompositeOperation =
+    "destination-out";
+
+  $("#result h2").focus();
+
+}
+
+
+/* SCRATCH BY FINGER OR MOUSE */
+
+function scratch(e) {
+
+  const r = foil.getBoundingClientRect();
+
+  const x =
+    (e.clientX - r.left) * 600 / r.width;
+
+  const y =
+    (e.clientY - r.top) * 300 / r.height;
+
+
+  ctx.lineWidth = 60;
+
+  ctx.lineCap = "round";
+
+  ctx.beginPath();
+
+  ctx.moveTo(...(last || [x, y]));
+
+  ctx.lineTo(x, y);
+
+  ctx.stroke();
+
+  last = [x, y];
+
+}
+
+
+foil.onpointerdown = e => {
+
+  drawing = true;
+
+  last = null;
+
+  foil.setPointerCapture(e.pointerId);
+
+  scratch(e);
+
+};
+
+
+foil.onpointermove = e => {
+
+  if (drawing) scratch(e);
+
+};
+
+
+foil.onlostpointercapture = () => {
+
+  drawing = false;
+
+  const a = ctx.getImageData(
+    0,
+    0,
+    600,
+    300
+  ).data;
+
+  let n = 0;
+
+  for (let i = 3; i < a.length; i += 4) {
+
+    if (a[i] < 128) n++;
+
+  }
+
+  if (n > 63000) reveal();
+
+};
+
+
+/* REVEAL REWARD */
+
+function reveal() {
+
+  foil.hidden = true;
+
+  $("#reveal").hidden = true;
+
+  $("#again").hidden = false;
+
+  $("#result p").textContent =
+    "Happy New Year 2027!";
+
+  $("#prize").removeAttribute(
+    "aria-hidden"
+  );
+
+  $("#again").focus();
+
+}
+
+
+$("#reveal").onclick = reveal;
+
+
+/* NEW CUSTOMER ENTRY */
+
+$("#again").onclick = () => {
+
+  rid = crypto.randomUUID();
+
+  $("#result").hidden = true;
+
+  form.hidden = false;
+
+  $("#code").focus();
+
+};
+
+
+/* =========================
+   NEW YEAR FIREWORKS
+========================= */
+
+function paintSky() {
+
+  const c = $("#sky");
+
+  const d = Math.min(
+    devicePixelRatio,
+    2
+  );
+
+  const w = innerWidth;
+
+  const h = innerHeight;
+
+  if (c.dataset.width === String(w)) {
     return;
   }
 
-  let source = e.source;
+  c.dataset.width = w;
 
-  while(
-    source &&
-    source !== frame.contentWindow
-  ){
+  c.width = w * d;
 
-    if(source === source.parent){
-      return;
-    }
+  c.height = h * d;
 
-    source = source.parent;
+  const a = c.getContext("2d");
+
+  a.scale(d, d);
+
+  const m = w < 851;
+
+
+  /* BACKGROUND GLOW */
+
+  function glow(x, y, r, color) {
+
+    const g = a.createRadialGradient(
+      x,
+      y,
+      0,
+      x,
+      y,
+      r
+    );
+
+    g.addColorStop(0, color);
+
+    g.addColorStop(1, "transparent");
+
+    a.fillStyle = g;
+
+    a.fillRect(
+      x - r,
+      y - r,
+      2 * r,
+      2 * r
+    );
+
   }
 
-  if(!source) return;
 
-  e.source.postMessage(
-    'dealer:show',
-    e.origin
+  glow(
+    .22 * w,
+    .47 * h,
+    w * .7,
+    "#29276a"
   );
 
-  find('main').classList.add('ready');
-
-});
-
-frame.src =
-find('main a').href + '?embed=1';
-
-/* ==============================
-   MANDALA GENERATOR
-============================== */
-
-const scene = find('.scene');
-
-for(let i=0; i<24; i++){
-
-  find('.flower').insertAdjacentHTML(
-    'beforeend',
-
-    `
-    <g transform="rotate(${15*i})">
-
-      <path d="
-        M0 0Q-17 47 0 75Q17 47 0 0
-        M0 84Q-36 115 0 149Q36 115 0 84
-        M0 96Q-21 117 0 137Q21 117 0 96
-        M-20 160Q0 169 0 190Q0 169 20 160
-      "/>
-
-      <circle cy="117" r="3"/>
-      <circle cy="193" r="1.6"/>
-
-    </g>
-    `
+  glow(
+    .96 * w,
+    .95 * h,
+    w * .61,
+    "#482259"
   );
+
+
+  /* GOLDEN STARS */
+
+  for (let i = 0; i < w * h / 1650; i++) {
+
+    const x = Math.random() * w;
+
+    const y = Math.random() * h;
+
+    const r = Math.random() ** 6 * 2 + .45;
+
+    a.fillStyle =
+      i % 3 ? "#ffdfa7" : "#e4deff";
+
+    a.globalAlpha =
+      .25 + Math.random() * .7;
+
+    a.fillRect(x, y, r, r);
+
+    if (i % 17 === 0) {
+
+      a.fillRect(x - 4, y, 9, 1);
+
+      a.fillRect(x, y - 4, 1, 9);
+
+    }
+
+  }
+
+  a.globalAlpha = 1;
+
+
+  /* FIREWORKS DESIGN */
+
+  function burst(x, y, r, col) {
+
+    glow(
+      x,
+      y,
+      r * 1.2,
+      col + "29"
+    );
+
+    for (let i = 0; i < 125; i++) {
+
+      const t = i * 2.4;
+
+      const s =
+        Math.random() * .65 + .34;
+
+      const dx =
+        s * r * Math.cos(t);
+
+      const dy =
+        s * r * Math.sin(t);
+
+      const g =
+        a.createLinearGradient(
+          x,
+          y,
+          x + dx,
+          y + dy
+        );
+
+      g.addColorStop(0, col + "00");
+
+      g.addColorStop(.7, col);
+
+      g.addColorStop(1, "#fff5d9");
+
+
+      a.strokeStyle = g;
+
+      a.lineWidth =
+        Math.random() * 1.25 + .35;
+
+      a.globalAlpha =
+        Math.random() * .8 + .2;
+
+
+      a.beginPath();
+
+      a.moveTo(x, y);
+
+      a.quadraticCurveTo(
+
+        x + dx * .7,
+
+        y + dy * .7 - r * .08,
+
+        x + dx,
+
+        y + dy + r * .07
+
+      );
+
+      a.stroke();
+
+      a.fillStyle = col;
+
+      a.fillRect(
+        x + dx * 1.08,
+        y + dy * 1.08 + r * .1,
+        2,
+        2
+      );
+
+    }
+
+    a.globalAlpha = 1;
+
+    glow(x, y, 12, "#fffbc9");
+
+  }
+
+
+  const r = m
+
+    ? Math.min(w * .21, 115)
+
+    : Math.min(w * .14, h * .21);
+
+
+  burst(
+    w * .06,
+    m ? 56 : h * .17,
+    r,
+    "#ffbf59"
+  );
+
+  burst(
+    w * .94,
+    m ? 80 : h * .22,
+    r * .95,
+    "#b99aff"
+  );
+
+
+  if (!m) {
+
+    burst(
+      w * .41,
+      h * .12,
+      r * .58,
+      "#c0adff"
+    );
+
+    burst(
+      w * .34,
+      h * .88,
+      r * .88,
+      "#ffc373"
+    );
+
+    burst(
+      w * .01,
+      h * .83,
+      r * .8,
+      "#bc83ff"
+    );
+
+  }
 
 }
 
-/* ==============================
-   RIGHT SIDE DECORATION
-============================== */
 
-const copy =
-find('.side').cloneNode(true);
+paintSky();
 
-copy.classList.add('right');
-
-copy.querySelector('defs').remove();
-
-scene.append(copy);
-
-/* ==============================
-   GOLDEN PARTICLE ANIMATION
-============================== */
-
-for(let i=0; i<105; i++){
-
-  const dot =
-  document.createElement('span');
-
-  dot.className = 'spark';
-
-  dot.textContent =
-  i%5 ? '•' : '✦';
-
-  dot.style.cssText = `
-    left:${Math.random()*100}%;
-    top:${Math.random()*100}%;
-    font-size:${6+Math.random()*13}px;
-    animation-delay:-${Math.random()*6}s;
-  `;
-
-  scene.append(dot);
-
-}
+window.addEventListener(
+  "resize",
+  paintSky
+);
 
 </script>
 
 </body>
+
 </html>
