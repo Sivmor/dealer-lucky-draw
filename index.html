@@ -10,7 +10,7 @@ content="width=device-width,initial-scale=1">
 
 <meta name="theme-color" content="#041d55">
 
-<title>Samsung TV | Scratch &amp; Win</title>
+<title>Samsung TV | Scratch & Win</title>
 
 <link rel="preconnect"
 href="https://script.google.com">
@@ -21,7 +21,7 @@ href="https://script.google.com">
   box-sizing:border-box;
 }
 
-[hidden]{
+[hidden],p:empty{
   display:none!important;
 }
 
@@ -32,23 +32,20 @@ body{
   background:#021947;
 }
 
-
-/* BACKGROUND */
-
-body::before,
-body::after{
+body:before,
+body:after{
   content:"";
   position:fixed;
   inset:0;
   pointer-events:none;
 }
 
-body::before{
+body:before{
   background:url("samsung.webp.jpeg") center/cover;
   filter:blur(18px);
 }
 
-body::after{
+body:after{
   background:
 
   radial-gradient(
@@ -74,9 +71,6 @@ body::after{
   );
 }
 
-
-/* MAIN LAYOUT */
-
 main{
   position:relative;
   z-index:1;
@@ -84,42 +78,31 @@ main{
   display:grid;
   align-items:center;
   grid-template-columns:
-  minmax(0,56fr) minmax(414px,44fr);
+    minmax(0,56fr)
+    minmax(414px,44fr);
 }
 
-
-/* SAMSUNG POSTER */
-
 #poster{
-  display:block;
   width:100%;
   height:auto;
   pointer-events:none;
   user-select:none;
-
-  border-inline:
-  clamp(4px,.6vw,11px) solid;
+  border-inline:6px solid;
 
   border-image:linear-gradient(
-    160deg,
+    155deg,
     #1662be,
-    #bce7ff 14%,
-    white 26%,
-    #21a5fc 45%,
-    #0745ab 61%,
-    #afeaff 84%,
-    #0758ca
+    #fff,
+    #21a5fc,
+    #0745ab,
+    #afeaff
   ) 1;
 }
 
-
-/* FORM */
-
-section,
-dialog{
+section,dialog{
   border:1px solid #d4edff;
-  border-radius:26px;
-  padding:28px;
+  border-radius:24px;
+  padding:26px;
 
   background:linear-gradient(
     145deg,
@@ -134,11 +117,11 @@ dialog{
 }
 
 #panel{
-  width:min(88%,530px);
+  width:min(89%,530px);
   margin:16px auto;
   position:sticky;
   align-self:start;
-  top:max(16px,calc(50svh - 374px));
+  top:max(16px,calc(50svh - 435px));
 }
 
 .won #panel{
@@ -153,10 +136,9 @@ dialog{
 }
 
 h1{
-  font:bold italic
-  clamp(34px,3vw,43px)/1.1 Arial,sans-serif;
+  font:bold italic clamp(32px,3vw,43px)/1.1 Arial;
   letter-spacing:-.05em;
-  margin:9px 0;
+  margin:8px 0;
 }
 
 em{
@@ -164,35 +146,32 @@ em{
 }
 
 p{
-  margin:6px 0;
+  margin:7px 0;
   color:#425b80;
-  font-size:.9rem;
+  font-size:.88rem;
+  overflow-wrap:anywhere;
 }
 
-label,
-.label{
+label,.label{
   display:block;
   font-weight:650;
   font-size:.91rem;
-  margin:14px 0 6px;
+  margin:13px 0 5px;
 }
 
-.row,
-.box,
-button{
+.row,.box,button{
   display:flex;
   align-items:center;
-  gap:10px;
+  gap:9px;
 }
 
-.box,
-button{
+.box,button{
   border:1px solid #b5cdeb;
   background:white;
   color:#073e88;
   border-radius:12px;
   min-height:47px;
-  padding:0 13px;
+  padding:0 12px;
   font-weight:650;
 }
 
@@ -215,22 +194,27 @@ canvas:focus-visible{
 button{
   justify-content:center;
   cursor:pointer;
-  font-size:.92rem;
+  font-size:.93rem;
   background:#f4f9ff;
+  transition:.2s;
 }
 
 button:hover{
-  background:#e2f0ff;
   border-color:#3481db;
 }
 
-button:disabled{
-  opacity:.65;
-  cursor:wait;
+button:active{
+  transform:scale(.98);
 }
 
-.row button{
+button:disabled{
+  opacity:.56;
+  cursor:not-allowed;
+}
+
+.row>*{
   flex:1;
+  min-width:0;
 }
 
 svg{
@@ -239,10 +223,10 @@ svg{
   fill:none;
   stroke:currentColor;
   stroke-width:1.8;
-  stroke-linejoin:round;
 }
 
 #thumb{
+  flex:none;
   width:44px;
   height:44px;
   object-fit:cover;
@@ -250,11 +234,7 @@ svg{
   border-radius:10px;
 }
 
-#send{
-  margin-top:20px;
-  width:100%;
-  min-height:52px;
-  font-size:1rem;
+#send,#scan{
 
   background:linear-gradient(
     115deg,
@@ -264,96 +244,91 @@ svg{
   );
 
   color:white;
+  border:none;
+}
+
+#send{
+  margin-top:18px;
+  width:100%;
+  min-height:52px;
+  font-size:1rem;
   box-shadow:0 7px 18px #054faa30;
-  border:none;
 }
 
-#msg{
-  color:#a52b20;
-  margin:10px 0 0;
-}
-
-#msg:empty{
-  display:none;
+#msg,.bad{
+  color:#a8241a;
 }
 
 
-/* SERIAL NUMBER FIELD */
+/* VERIFIED DEALER AND PRODUCT */
 
-.serial{
-  flex:1;
-  min-width:0;
-  gap:3px;
-  padding-right:4px;
+.good,#info{
+  background:#e8f8f2;
+  color:#006343;
+  font-weight:650;
+  padding:9px 12px;
+  border-radius:10px;
 }
-
-#check{
-  flex:none;
-  color:#0059bf;
-  background:none;
-  border:none;
-  padding:0 6px;
-  min-height:40px;
-}
-
-#scan{
-  flex:none;
-  background:#084cb5;
-  color:white;
-  border-color:#084cb5;
-  padding:0 15px;
-}
-
-#status{
-  color:#a03514;
-  font-size:.83rem;
-}
-
-#status:empty{
-  display:none;
-}
-
-#status.good{
-  color:#03744d;
-}
-
-#status.checking{
-  color:#07539b;
-}
-
-
-/* PRODUCT DETAILS */
 
 #info{
   display:grid;
   grid-template-columns:1.3fr 1fr;
-  gap:10px;
+  gap:9px;
   background:#e7f3ff;
-  border:1px solid #bfdfff;
-  border-radius:12px;
-  padding:10px 14px;
-  color:#3d5b81;
+  color:#365a87;
   font-size:.8rem;
 }
 
 #info strong{
   display:block;
-  color:#082e68;
   font-size:1rem;
+  color:#082e68;
   overflow-wrap:anywhere;
 }
 
 
-/* CAMERA SCANNER */
+/* DUPLICATE ALERT */
+
+.duplicate{
+  background:#fff0ed;
+  border:2px solid #c92520;
+  color:#a3100a;
+  font-size:1rem;
+  text-align:center;
+  font-weight:800;
+  padding:12px;
+  border-radius:12px;
+}
+
+.duplicate:after{
+  content:"A coupon has already been issued for this serial.";
+  display:block;
+  font-size:.84rem;
+  font-weight:500;
+}
+
+#serialRow{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+}
+
+#serialRow .box{
+  grid-column:1/-1;
+}
+
+
+/* CAMERA */
 
 dialog{
   max-width:94%;
   width:460px;
-  padding:14px;
+  padding:16px;
+  color:#061f50;
 }
 
-dialog::backdrop{
-  background:#001333db;
+dialog::backdrop,#loading{
+  background:#001944eb;
 }
 
 #lens{
@@ -386,48 +361,7 @@ video{
 }
 
 
-/* SERIAL FIELD MOBILE LAYOUT */
-
-@media(max-width:440px),
-(min-width:821px) and (max-width:1040px){
-
-  #serialRow{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:7px;
-  }
-
-  .serial{
-    display:contents;
-  }
-
-  #serial{
-    grid-column:1/-1;
-    min-height:47px;
-    background:white;
-    border:1px solid #b5cdeb;
-    border-radius:12px;
-    padding:0 12px;
-  }
-
-  #serial:focus{
-    outline:3px solid #3286fb66;
-  }
-
-  #check{
-    min-height:44px;
-    background:#edf5ff;
-    border:1px solid #b5cdeb;
-  }
-
-  #scan{
-    min-height:44px;
-  }
-
-}
-
-
-/* SUBMIT ANIMATION */
+/* SUBMISSION ANIMATION */
 
 #loading{
   position:fixed;
@@ -435,26 +369,20 @@ video{
   z-index:10;
   display:grid;
   place-items:center;
-  background:#001944ed;
 }
 
 .gift{
-  width:128px;
-  height:128px;
+  width:125px;
+  height:125px;
   display:grid;
   place-items:center;
   position:relative;
   border-radius:50%;
-
-  background:radial-gradient(
-    #1580ee,
-    #002065
-  );
-
+  background:radial-gradient(#1580ee,#002065);
   box-shadow:0 0 60px #008dff99;
 }
 
-.gift::before{
+.gift:before{
   content:"";
   position:absolute;
   inset:-7px;
@@ -466,42 +394,25 @@ video{
 }
 
 .gift svg{
-  width:72px;
-  height:72px;
+  width:70px;
+  height:70px;
   color:#ffdf70;
-  animation:unwrap 1s ease both;
+  animation:pop 1s ease both;
 }
 
 @keyframes spin{
-
-  to{
-    transform:rotate(360deg);
-  }
-
+  to{transform:rotate(360deg)}
 }
 
-@keyframes unwrap{
+@keyframes pop{
 
-  0%{
-    transform:scale(.35);
+  from{
     opacity:0;
+    transform:scale(.4);
   }
 
-  32%{
-    transform:scale(1.18) rotate(-12deg);
-    opacity:1;
-  }
-
-  52%{
-    transform:rotate(12deg);
-  }
-
-  72%{
-    transform:rotate(-6deg);
-  }
-
-  100%{
-    transform:scale(1);
+  55%{
+    transform:scale(1.16) rotate(-7deg);
   }
 
 }
@@ -511,10 +422,6 @@ video{
 
 #card{
   text-align:center;
-}
-
-#card h1{
-  font-size:clamp(25px,7vw,36px);
 }
 
 .ticket{
@@ -529,17 +436,10 @@ video{
     #031c50
   );
 
-  margin:22px 0 15px;
+  margin:20px 0 15px;
   color:white;
   display:grid;
   place-items:center;
-}
-
-.ticket:has(#foil:not([hidden]))::before{
-  content:"✦";
-  position:absolute;
-  font-size:68px;
-  color:#b7e4ff33;
 }
 
 #foil{
@@ -568,36 +468,17 @@ video{
   user-select:all;
 }
 
-#prize small{
-  display:block;
-  font-size:.79rem;
-  letter-spacing:.13em;
-  margin-top:14px;
-}
-
 #prize{
-  position:relative;
-  animation:pop .6s cubic-bezier(.2,.85,.25,1.2);
+  animation:pop .6s ease;
 }
 
 #actions{
   margin-top:15px;
 }
 
-@keyframes pop{
-
-  from{
-    opacity:0;
-    transform:translateY(18px) scale(.75);
-  }
-
-}
-
 #burst{
   position:fixed;
   inset:0;
-  width:100%;
-  height:100%;
   pointer-events:none;
   z-index:20;
 }
@@ -621,15 +502,10 @@ video{
     width:min(94%,510px);
     margin:18px auto 24px;
     padding:20px 16px;
-    border-radius:20px;
-  }
-
-  .row{
-    gap:7px;
   }
 
   button{
-    padding:0 7px;
+    padding:0 6px;
     gap:5px;
   }
 
@@ -641,9 +517,7 @@ video{
 
 @media(prefers-reduced-motion:reduce){
 
-  #prize,
-  .gift::before,
-  .gift svg{
+  #prize,.gift:before,.gift svg{
     animation:none;
   }
 
@@ -657,330 +531,277 @@ video{
 
 <main>
 
-
-<!-- SAMSUNG POSTER -->
-
 <img
   id="poster"
   src="samsung.webp.jpeg"
   width="1024"
   height="1536"
   draggable="false"
-  alt="Samsung TV cashback offer"
+  alt="Samsung TV cashback offer, ₹200 to ₹2,000, 1–15 January 2027"
 >
-
 
 <section id="panel">
 
-  <div class="top">
+<div class="top">SAMSUNG TV</div>
 
-    SAMSUNG TV
+<form id="entry" autocomplete="off">
 
-  </div>
+<h1>Scratch <em>&amp; Win</em></h1>
 
+<p>Use test details and a sample bill only.</p>
 
-  <form id="entry">
 
-    <h1>
+<!-- DEALER CODE -->
 
-      Scratch <em>&amp; Win</em>
+<label for="code">Dealer Code</label>
 
-    </h1>
+<div class="box">
 
-    <p>Use test details and a sample bill only.</p>
+<svg viewBox="0 0 24 24">
+<path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/>
+<rect x="4" y="10" width="16" height="11" rx="3"/>
+</svg>
 
+<input
+  id="code"
+  type="password"
+  placeholder="Enter dealer code"
+  maxlength="100"
+  required
+>
 
-    <!-- DEALER CODE -->
+</div>
 
-    <label for="code">
 
-      Dealer Code
+<!-- AUTOMATIC DEALER NAME -->
 
-    </label>
+<p id="dealerName" role="status"></p>
 
-    <div class="box">
 
-      <svg viewBox="0 0 24 24">
+<!-- CUSTOMER NAME -->
 
-        <path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/>
+<label for="customer">
+Customer Name
+</label>
 
-        <rect
-          x="4"
-          y="10"
-          width="16"
-          height="11"
-          rx="3"
-        />
+<div class="box">
 
-      </svg>
+<input
+  id="customer"
+  maxlength="100"
+  placeholder="Enter customer name"
+  required
+>
 
-      <input
-        id="code"
-        type="password"
-        autocomplete="off"
-        placeholder="Enter dealer code"
-        maxlength="100"
-        required
-      >
+</div>
 
-    </div>
 
+<!-- CUSTOMER MOBILE -->
 
-    <!-- MOBILE NUMBER -->
+<label for="mobile">
+Customer Mobile Number
+</label>
 
-    <label for="mobile">
+<div class="box">
 
-      Customer Mobile Number
++91
 
-    </label>
+<input
+  type="tel"
+  id="mobile"
+  inputmode="numeric"
+  pattern="[6-9][0-9]{9}"
+  maxlength="10"
+  placeholder="10-digit mobile number"
+  required
+>
 
-    <div class="box">
+</div>
 
-      +91
 
-      <input
-        type="tel"
-        id="mobile"
-        inputmode="numeric"
-        pattern="[6-9][0-9]{9}"
-        maxlength="10"
-        placeholder="10-digit mobile number"
-        required
-      >
+<!-- BILL AMOUNT -->
 
-    </div>
+<label for="amount">Bill Amount</label>
 
+<div class="box">
 
-    <!-- BILL AMOUNT -->
+₹
 
-    <label for="amount">
+<input
+  id="amount"
+  inputmode="decimal"
+  pattern="[0-9]{1,9}([.][0-9]{1,2})?"
+  placeholder="Enter bill amount"
+  required
+>
 
-      Bill Amount
+</div>
 
-    </label>
 
-    <div class="box">
+<!-- IMEI AND SERIAL NUMBER -->
 
-      ₹
+<label for="serial">
+IMEI / Serial Number
+</label>
 
-      <input
-        id="amount"
-        inputmode="decimal"
-        pattern="[0-9]{1,9}([.][0-9]{1,2})?"
-        placeholder="Enter bill amount"
-        required
-      >
+<div id="serialRow">
 
-    </div>
+<div class="box">
 
+<input
+  id="serial"
+  placeholder="Enter number"
+  maxlength="64"
+  autocapitalize="characters"
+  spellcheck="false"
+  required
+>
 
-    <!-- IMEI / SERIAL NUMBER -->
+</div>
 
-    <label for="serial">
+<button type="button" id="check">
 
-      IMEI / Serial Number
+Check
 
-    </label>
+</button>
 
-    <div class="row" id="serialRow">
+<button type="button" id="scan">
 
-      <div class="box serial">
+<svg viewBox="0 0 24 24">
+<path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5M7 8v8M11 8v8M14 8v8M17 8v8"/>
+</svg>
 
-        <input
-          id="serial"
-          placeholder="Enter number"
-          maxlength="64"
-          autocapitalize="characters"
-          autocomplete="off"
-          spellcheck="false"
-          required
-        >
+Scan
 
-        <button type="button" id="check">
+</button>
 
-          Check
+</div>
 
-        </button>
 
-      </div>
+<!-- SERIAL VERIFICATION STATUS -->
 
-      <button type="button" id="scan">
+<p id="status" role="alert"></p>
 
-        <svg viewBox="0 0 24 24">
+<div id="info" hidden>
 
-          <path d="
-            M8 3H3v5
-            M16 3h5v5
-            M8 21H3v-5
-            M16 21h5v-5
-            M7 8v8
-            M11 8v8
-            M14 8v8
-            M17 8v8
-          "/>
+<div>
+Model
+<strong id="model"></strong>
+</div>
 
-        </svg>
+<div>
+Category
+<strong id="catg"></strong>
+</div>
 
-        Scan
+</div>
 
-      </button>
 
-    </div>
+<!-- BILL PHOTO -->
 
+<div class="label">
 
-    <p id="status" role="status"></p>
+Upload Bill Photo
 
+</div>
 
-    <!-- AUTOMATIC PRODUCT DETAILS -->
+<div class="row">
 
-    <div id="info" hidden>
+<img id="thumb" alt="Bill selected" hidden>
 
-      <div>
+<button type="button" id="take">
 
-        Model
+<svg viewBox="0 0 24 24">
+<path d="M3 7h4l2-3h6l2 3h4v13H3Z"/>
+<circle cx="12" cy="13" r="4"/>
+</svg>
 
-        <strong id="model"></strong>
+Camera
 
-      </div>
+</button>
 
-      <div>
+<button type="button" id="choose">
 
-        Category
+<svg viewBox="0 0 24 24">
+<rect x="3" y="3" width="18" height="18" rx="3"/>
+<path d="m3 17 6-6 5 5 3-3 4 4"/>
+</svg>
 
-        <strong id="catg"></strong>
+Gallery
 
-      </div>
+</button>
 
-    </div>
+<input
+  type="file"
+  id="live"
+  accept="image/*"
+  capture="environment"
+  hidden
+>
 
+<input
+  type="file"
+  id="pick"
+  accept="image/*"
+  hidden
+>
 
-    <!-- BILL PHOTO LAST -->
+</div>
 
-    <div class="label">
 
-      Upload Bill Photo
+<!-- SUBMIT BUTTON -->
 
-    </div>
+<button id="send" disabled>
 
-    <div class="row">
+Submit &amp; Get Scratch Card
 
-      <img
-        id="thumb"
-        alt="Bill selected"
-        hidden
-      >
+</button>
 
-      <button type="button" id="take">
+<p role="status" id="msg"></p>
 
-        <svg viewBox="0 0 24 24">
+</form>
 
-          <path d="M3 7h4l2-3h6l2 3h4v13H3Z"/>
 
-          <circle cx="12" cy="13" r="4"/>
+<!-- SCRATCH CARD SCREEN -->
 
-        </svg>
+<div id="card" hidden>
 
-        Camera
+<h1 id="title">Scratch &amp; Win</h1>
 
-      </button>
+<div class="ticket">
 
-      <button type="button" id="choose">
+<div id="prize" hidden aria-live="polite">
 
-        <svg viewBox="0 0 24 24">
+<strong id="amountWon"></strong>
 
-          <rect
-            x="3"
-            y="3"
-            width="18"
-            height="18"
-            rx="3"
-          />
+<small>COUPON CODE</small>
 
-          <path d="m3 17 6-6 5 5 3-3 4 4"/>
+<span id="coupon"></span>
 
-          <circle cx="16" cy="8" r="1.5"/>
+</div>
 
-        </svg>
+<canvas
+  id="foil"
+  width="600"
+  height="330"
+  tabindex="0"
+  role="button"
+  aria-label="Scratch or press Enter to reveal">
+</canvas>
 
-        Gallery
+</div>
 
-      </button>
+<p id="hint" role="status"></p>
 
-      <input
-        type="file"
-        id="live"
-        accept="image/*"
-        capture="environment"
-        hidden
-      >
+<div class="row" id="actions" hidden>
 
-      <input
-        type="file"
-        id="pick"
-        accept="image/*"
-        hidden
-      >
+<button id="copy">Copy Code</button>
 
-    </div>
+<button id="again">New Entry</button>
 
+</div>
 
-    <!-- SUBMIT -->
-
-    <button id="send" type="submit">
-
-      Submit &amp; Get Scratch Card
-
-    </button>
-
-    <p role="status" id="msg"></p>
-
-  </form>
-
-
-  <!-- SCRATCH CARD -->
-
-  <div id="card" hidden>
-
-    <h1 id="title">
-
-      Scratch &amp; Win
-
-    </h1>
-
-    <div class="ticket">
-
-      <div id="prize" hidden aria-live="polite">
-
-        <strong id="amountWon"></strong>
-
-        <small>COUPON CODE</small>
-
-        <span id="coupon"></span>
-
-      </div>
-
-      <canvas
-        id="foil"
-        width="600"
-        height="330"
-        tabindex="0"
-        role="button"
-        aria-label="Scratch or press Enter to reveal"
-      ></canvas>
-
-    </div>
-
-    <p id="hint" role="status"></p>
-
-    <div class="row" id="actions" hidden>
-
-      <button id="copy">Copy Code</button>
-
-      <button id="again">New Entry</button>
-
-    </div>
-
-  </div>
+</div>
 
 </section>
 
@@ -993,174 +814,178 @@ video{
   id="loading"
   hidden
   role="status"
-  aria-label="Preparing your card"
->
+  aria-label="Preparing your card">
 
-  <div class="gift">
+<div class="gift">
 
-    <svg viewBox="0 0 32 32" aria-hidden="true">
+<svg viewBox="0 0 32 32" aria-hidden="true">
 
-      <path d="
-        M3 12H29V18H3Z
-        M5 18V29H27V18
-        M16 12V29
-        M16 12C2 12 6 1 11 4
-        Q15 6 16 12
-        C30 12 26 1 21 4
-        Q17 6 16 12
-      "/>
+<path d="M3 12H29V18H3Z M5 18V29H27V18 M16 12V29 M16 12C2 12 6 1 11 4Q15 6 16 12C30 12 26 1 21 4Q17 6 16 12"/>
 
-    </svg>
+</svg>
 
-  </div>
+</div>
 
 </div>
 
 
-<!-- CAMERA DIALOG -->
+<!-- LIVE CAMERA -->
 
 <dialog id="cam" aria-labelledby="cameraTitle">
 
-  <strong id="cameraTitle"></strong>
+<strong id="cameraTitle"></strong>
 
-  <div id="lens">
+<div id="lens">
 
-    <video
-      id="video"
-      muted
-      autoplay
-      playsinline
-    ></video>
+<video id="video" muted autoplay playsinline></video>
 
-  </div>
+</div>
 
-  <p id="guide" role="status"></p>
+<p id="guide" role="status"></p>
 
-  <div class="row">
+<div class="row">
 
-    <button id="cancel">Cancel</button>
+<button id="cancel">Cancel</button>
 
-    <button id="snap">Take Photo</button>
+<button id="snap">Take Photo</button>
 
-  </div>
+</div>
 
 </dialog>
 
 
 <script>
 
+/* =========================================
+   GOOGLE APPS SCRIPT URL
+========================================= */
 
-/* =====================================
-   GOOGLE APPS SCRIPT API
-===================================== */
-
-const API =
-"https://script.google.com/a/macros/ganpatiweb.in/s/AKfycbxs9n2Z3E3ZEr9mnj2d5CyVFQUfUTyq5AErJ8n3v79tU83swmwbYoxF0dDLhvyc3rpvsw/exec";
+const API="https://script.google.com/a/macros/ganpatiweb.in/s/AKfycbxs9n2Z3E3ZEr9mnj2d5CyVFQUfUTyq5AErJ8n3v79tU83swmwbYoxF0dDLhvyc3rpvsw/exec";
 
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
-const form = $("entry");
+const form=$("entry");
 
-const msg = $("msg");
+const msg=$("msg");
 
-const sn = $("serial");
+const sn=$("serial");
 
-const dealer = $("code");
+const dealer=$("code");
 
-const cam = $("cam");
+const cam=$("cam");
 
-const video = $("video");
+const video=$("video");
 
-const guide = $("guide");
+const guide=$("guide");
 
-const statusLine = $("status");
+const statusLine=$("status");
 
-const foil = $("foil");
+const foil=$("foil");
 
-const ctx = foil.getContext("2d",{
+const ctx=foil.getContext("2d",{
 
   willReadFrequently:true
 
 });
 
-const KEY = "siv27:v3:"+location.pathname;
+const KEY="siv27:v3:"+location.pathname;
 
-const wait = ms => new Promise(
+const wait=ms=>new Promise(
 
   resolve=>setTimeout(resolve,ms)
 
 );
 
-const key = v => v.trim().toUpperCase();
+const key=v=>v.trim().toUpperCase();
 
-const validID = v =>
+const validID=v=>
+
   /^[A-Z0-9][A-Z0-9._/-]{0,63}$/.test(v);
 
 
-let rid = crypto.randomUUID();
+let rid=crypto.randomUUID();
 
-let blocked = false;
+let blocked=false;
 
-let product = null;
+let product=null;
 
-let invoice = "";
+let invoice="";
 
-let busy = false;
+let busy=false;
 
-let receipt = null;
+let receipt=null;
 
-let cleared = false;
+let cleared=false;
 
 let active;
 
 let last;
 
-let version = 0;
+let version=0;
 
 let debounce;
 
-let session = 0;
+let session=0;
 
 let worker;
 
+let dealerTimer;
 
-/* =====================================
-   FORM LOCK
-===================================== */
+let dealerSeq=0;
+
+
+/* =========================================
+   MESSAGE DISPLAY
+========================================= */
+
+function note(el,text,style="bad"){
+
+  el.textContent=text;
+
+  el.className=style;
+
+}
+
+
+/* FORM LOCK */
 
 function lock(state){
 
-  busy = state;
+  busy=state;
 
   form.querySelectorAll("input,button")
 
     .forEach(el=>el.disabled=state);
 
-  $("send").disabled = state || blocked;
+  $("send").disabled=
+
+    state || blocked || !product;
 
 }
 
 
-/* =====================================
-   API REQUEST
-===================================== */
+/* =========================================
+   GOOGLE API CONNECTION
+========================================= */
 
 async function api(data){
 
-  const ctl = new AbortController();
+  const ctl=new AbortController();
 
-  const timer = setTimeout(
+  const save=data.action==="submit";
+
+  const timer=setTimeout(
 
     ()=>ctl.abort(),
 
-    data.action==="lookup" ? 22000 : 70000
+    save?70000:22000
 
   );
 
   try{
 
-    const res = await fetch(API,{
+    const res=await fetch(API,{
 
       method:"POST",
 
@@ -1176,7 +1001,7 @@ async function api(data){
 
       body:JSON.stringify({
 
-        version:3,
+        version:4,
 
         code:dealer.value.trim(),
 
@@ -1186,17 +1011,15 @@ async function api(data){
 
     });
 
+
     if(!res.ok)throw Error();
 
-    const r = await res.json();
 
-    if(r.ok === false)return r;
+    const r=await res.json();
 
-    if(!r.ok || r.version !== 3){
 
-      throw Error();
+    if(r.version!==4)throw Error();
 
-    }
 
     return r;
 
@@ -1206,11 +1029,11 @@ async function api(data){
 
       ok:false,
 
-      error:data.action==="lookup" ?
+      error:save
 
-        "Could not check serial. Please retry." :
+        ? "Save not confirmed. Retry without changing details."
 
-        "Save not confirmed. Retry without changing details."
+        : "Could not verify. Please retry."
 
     };
 
@@ -1223,9 +1046,82 @@ async function api(data){
 }
 
 
-/* =====================================
-   CLEAR PRODUCT DETAILS
-===================================== */
+/* =========================================
+   AUTOMATIC DEALER NAME
+========================================= */
+
+function showDealer(name="",error=""){
+
+  clearTimeout(dealerTimer);
+
+  dealerSeq++;
+
+
+  note(
+
+    $("dealerName"),
+
+    name?"✓ Dealer · "+name:error,
+
+    name?"good":"bad"
+
+  );
+
+}
+
+
+function autoDealer(){
+
+  showDealer();
+
+  const code=dealer.value.trim();
+
+  const seq=dealerSeq;
+
+
+  if(!code)return;
+
+
+  dealerTimer=setTimeout(async()=>{
+
+    note(
+
+      $("dealerName"),
+
+      "Checking dealer…",
+
+      ""
+
+    );
+
+
+    const r=await api({
+
+      action:"dealer"
+
+    });
+
+
+    if(
+
+      seq===dealerSeq &&
+
+      code===dealer.value.trim()
+
+    ){
+
+      showDealer(r.name,r.error);
+
+    }
+
+  },400);
+
+}
+
+
+/* =========================================
+   RESET PRODUCT VERIFICATION
+========================================= */
 
 function clearMatch(){
 
@@ -1233,50 +1129,105 @@ function clearMatch(){
 
   version++;
 
-  blocked = false;
+  blocked=false;
 
-  $("send").disabled = busy;
+  $("send").disabled=true;
 
-  product = null;
+  product=null;
 
-  $("info").hidden = true;
+  $("info").hidden=true;
 
-  statusLine.className = "";
+  note(statusLine,"");
 
-  statusLine.textContent = "";
-
-  msg.textContent = "";
+  msg.textContent="";
 
 }
 
 
-/* =====================================
-   DISPLAY MATCHED PRODUCT
-===================================== */
+/* =========================================
+   DUPLICATE AND ERROR HANDLING
+========================================= */
+
+function problem(r){
+
+  clearMatch();
+
+
+  if(r.tag==="DEALER"){
+
+    showDealer("",r.error);
+
+  }
+
+
+  if(r.tag==="DUPLICATE"){
+
+    sn.value=r.serial;
+
+    blocked=true;
+
+    $("send").disabled=true;
+
+
+    note(
+
+      statusLine,
+
+      "DUPLICATE IMEI OR SR NO",
+
+      "duplicate"
+
+    );
+
+
+    statusLine.scrollIntoView({
+
+      block:"center"
+
+    });
+
+  }else{
+
+    note(
+
+      statusLine,
+
+      r.error || "Check the serial again."
+
+    );
+
+  }
+
+}
+
+
+/* =========================================
+   SUCCESSFUL PRODUCT MATCH
+========================================= */
 
 function applyMatch(p){
 
-  sn.value = p.serial;
+  sn.value=p.serial;
 
-  $("model").textContent = p.model;
+  $("model").textContent=p.model;
 
-  $("catg").textContent = p.catg;
+  $("catg").textContent=p.catg;
 
-  $("info").hidden = false;
+  $("info").hidden=false;
 
-  statusLine.textContent = p.used ?
 
-    "Already used for a coupon." :
+  note(
 
-    "✓ Product verified";
+    statusLine,
 
-  statusLine.className = p.used ? "" : "good";
+    "✓ Product verified",
 
-  blocked = !!p.used;
+    "good"
 
-  $("send").disabled = busy || blocked;
+  );
 
-  product = p.used ? null : {
+
+  product={
 
     ...p,
 
@@ -1284,47 +1235,61 @@ function applyMatch(p){
 
   };
 
+
+  $("send").disabled=busy;
+
 }
 
 
-/* =====================================
-   MANUAL SERIAL NUMBER VERIFICATION
-===================================== */
+/* =========================================
+   MANUAL IMEI CHECK
+========================================= */
 
 async function manual(){
 
-  if(busy || cam.open || receipt)return;
+  if(busy||cam.open||receipt)return;
+
 
   clearMatch();
 
-  const id = key(sn.value);
 
-  const v = version;
+  const id=key(sn.value);
 
-  if(!dealer.value.trim()){
+  const v=version;
 
-    statusLine.textContent =
-      "Enter dealer code first.";
+  const code=dealer.value.trim();
 
-    return;
+
+  if(!code){
+
+    return note(
+
+      statusLine,
+
+      "Enter dealer code first."
+
+    );
 
   }
+
 
   if(!validID(id)){
 
-    statusLine.textContent =
-      "Enter a valid IMEI or serial number.";
+    return note(
 
-    return;
+      statusLine,
+
+      "Enter a valid IMEI or serial number."
+
+    );
 
   }
 
-  statusLine.textContent = "Checking product…";
 
-  statusLine.className = "checking";
+  note(statusLine,"Checking product…","");
 
 
-  const r = await api({
+  const r=await api({
 
     action:"lookup",
 
@@ -1333,19 +1298,32 @@ async function manual(){
   });
 
 
-  if(v !== version || id !== key(sn.value)){
+  if(
+
+    v!==version ||
+
+    id!==key(sn.value) ||
+
+    code!==dealer.value.trim()
+
+  ){
 
     return;
 
   }
 
-  if(
 
-    r.ok &&
+  if(!r.ok)return problem(r);
+
+
+  showDealer(r.name);
+
+
+  if(
 
     r.product &&
 
-    key(r.product.serial) === id
+    key(r.product.serial)===id
 
   ){
 
@@ -1353,36 +1331,53 @@ async function manual(){
 
   }else{
 
-    statusLine.className = "";
+    note(
 
-    statusLine.textContent = r.error ||
+      statusLine,
 
-      "Not found. Check the number or scan again.";
+      "Not found. Check the number or scan again."
+
+    );
 
   }
 
 }
 
 
-/* AUTOMATIC CHECK AFTER TYPING */
+/* AUTOMATIC INPUT DETECTION */
 
-form.oninput = e => {
+form.oninput=e=>{
 
-  rid = crypto.randomUUID();
+  rid=crypto.randomUUID();
 
-  if(e.target === dealer || e.target === sn){
+
+  if(e.target===dealer){
+
+    autoDealer();
+
+  }
+
+
+  if(
+
+    e.target===dealer ||
+
+    e.target===sn
+
+  ){
 
     clearMatch();
+
 
     if(
 
       dealer.value.trim() &&
 
-      sn.value.trim().length >= 6
+      sn.value.trim().length>=5
 
     ){
 
-      debounce = setTimeout(manual,800);
+      debounce=setTimeout(manual,650);
 
     }
 
@@ -1390,11 +1385,13 @@ form.oninput = e => {
 
 };
 
-$("check").onclick = manual;
 
-sn.onkeydown = e => {
+$("check").onclick=manual;
 
-  if(e.key === "Enter"){
+
+sn.onkeydown=e=>{
+
+  if(e.key==="Enter"){
 
     e.preventDefault();
 
@@ -1405,15 +1402,15 @@ sn.onkeydown = e => {
 };
 
 
-/* =====================================
-   BILL PHOTO PROCESSING
-===================================== */
+/* =========================================
+   BILL PHOTO COMPRESSION
+========================================= */
 
 function clearBill(){
 
-  invoice = "";
+  invoice="";
 
-  $("thumb").hidden = true;
+  $("thumb").hidden=true;
 
   $("thumb").removeAttribute("src");
 
@@ -1422,11 +1419,12 @@ function clearBill(){
 
 function prepare(src,w,h){
 
-  if(!w || !h)throw Error();
+  if(!w||!h)throw Error();
 
-  const c = document.createElement("canvas");
 
-  const scale = Math.min(
+  const c=document.createElement("canvas");
+
+  const scale=Math.min(
 
     1,
 
@@ -1434,37 +1432,48 @@ function prepare(src,w,h){
 
   );
 
-  c.width = Math.max(
+
+  c.width=Math.max(
+
     1,
+
     Math.round(w*scale)
+
   );
 
-  c.height = Math.max(
+  c.height=Math.max(
+
     1,
+
     Math.round(h*scale)
+
   );
 
-  const g = c.getContext("2d");
 
-  g.fillStyle = "#fff";
+  const g=c.getContext("2d");
+
+  g.fillStyle="#fff";
 
   g.fillRect(0,0,c.width,c.height);
 
   g.drawImage(src,0,0,c.width,c.height);
 
-  let uri = c.toDataURL("image/jpeg",.85);
 
-  if(uri.length > 1000000){
+  let uri=c.toDataURL("image/jpeg",.85);
 
-    uri = c.toDataURL("image/jpeg",.73);
+
+  if(uri.length>1000000){
+
+    uri=c.toDataURL("image/jpeg",.73);
 
   }
+
 
   if(
 
     !uri.startsWith("data:image/jpeg;base64,") ||
 
-    uri.length > 6990508
+    uri.length>6990508
 
   ){
 
@@ -1472,33 +1481,37 @@ function prepare(src,w,h){
 
   }
 
-  invoice = uri.split(",")[1];
 
-  $("thumb").src = uri;
+  invoice=uri.split(",")[1];
 
-  $("thumb").hidden = false;
+  $("thumb").src=uri;
 
-  rid = crypto.randomUUID();
+  $("thumb").hidden=false;
 
-  msg.textContent = "";
+  rid=crypto.randomUUID();
+
+  msg.textContent="";
 
 }
 
 
-/* BILL GALLERY */
+/* GALLERY */
 
-$("choose").onclick = () => $("pick").click();
+$("choose").onclick=()=>$("pick").click();
 
 
-/* BILL CAMERA */
+/* LIVE BILL CAMERA */
 
-$("take").onclick = () => {
+$("take").onclick=()=>{
 
   if(
 
     (
+
       "capture" in $("live") &&
+
       navigator.maxTouchPoints
+
     ) ||
 
     !navigator.mediaDevices?.getUserMedia
@@ -1518,25 +1531,27 @@ $("take").onclick = () => {
 
 for(const input of [$("live"),$("pick")]){
 
-  input.onchange = async () => {
+  input.onchange=async()=>{
 
-    const file = input.files[0];
+    const file=input.files[0];
 
-    input.value = "";
+    input.value="";
 
     if(!file)return;
 
+
     clearBill();
+
 
     if(
 
-      file.size > 25*1024*1024 ||
+      file.size>25*1024*1024 ||
 
       !/^image\/(jpeg|png|webp|heic|heif)$/i.test(file.type)
 
     ){
 
-      msg.textContent =
+      msg.textContent=
 
         "Use a supported photo under 25 MB.";
 
@@ -1544,19 +1559,23 @@ for(const input of [$("live"),$("pick")]){
 
     }
 
+
     lock(true);
 
-    msg.textContent = "Preparing photo…";
+    msg.textContent="Preparing photo…";
 
-    const url = URL.createObjectURL(file);
+
+    const url=URL.createObjectURL(file);
+
 
     try{
 
-      const img = new Image();
+      const img=new Image();
 
-      img.src = url;
+      img.src=url;
 
       await img.decode();
+
 
       prepare(
 
@@ -1570,7 +1589,7 @@ for(const input of [$("live"),$("pick")]){
 
     }catch{
 
-      msg.textContent =
+      msg.textContent=
 
         "Please select a clear JPG or PNG.";
 
@@ -1587,9 +1606,9 @@ for(const input of [$("live"),$("pick")]){
 }
 
 
-/* =====================================
-   STOP CAMERA
-===================================== */
+/* =========================================
+   CAMERA CONTROL
+========================================= */
 
 function stopCamera(){
 
@@ -1599,15 +1618,17 @@ function stopCamera(){
 
     .forEach(t=>t.stop());
 
-  video.srcObject = null;
+  video.srcObject=null;
+
 
   if(worker){
 
     worker.terminate();
 
-    worker = null;
+    worker=null;
 
   }
+
 
   if(cam.open){
 
@@ -1618,7 +1639,7 @@ function stopCamera(){
 }
 
 
-cam.oncancel = e => {
+cam.oncancel=e=>{
 
   e.preventDefault();
 
@@ -1626,9 +1647,11 @@ cam.oncancel = e => {
 
 };
 
-$("cancel").onclick = stopCamera;
+
+$("cancel").onclick=stopCamera;
 
 addEventListener("pagehide",stopCamera);
+
 
 document.addEventListener(
 
@@ -1636,7 +1659,7 @@ document.addEventListener(
 
   ()=>{
 
-    if(document.hidden && cam.open){
+    if(document.hidden&&cam.open){
 
       stopCamera();
 
@@ -1647,12 +1670,10 @@ document.addEventListener(
 );
 
 
-/* =====================================
-   OPEN IMEI SCANNER
-===================================== */
+$("scan").onclick=()=>camera(true);
 
-$("scan").onclick = () => camera(true);
 
+/* OPEN CAMERA */
 
 async function camera(scan){
 
@@ -1660,9 +1681,11 @@ async function camera(scan){
 
     clearMatch();
 
+
     if(!dealer.value.trim()){
 
-      statusLine.textContent =
+      statusLine.textContent=
+
         "Enter dealer code first.";
 
       dealer.focus();
@@ -1671,38 +1694,45 @@ async function camera(scan){
 
     }
 
-    sn.value = "";
 
-    rid = crypto.randomUUID();
+    sn.value="";
+
+    rid=crypto.randomUUID();
 
   }
 
-  const token = ++session;
+
+  const token=++session;
+
 
   cam.classList.toggle("reading",scan);
 
-  $("cameraTitle").textContent = scan ?
 
-    "Scan IMEI / Serial No." :
+  $("cameraTitle").textContent=scan
 
-    "Bill photo";
+    ? "Scan IMEI / Serial No."
 
-  guide.textContent = scan ?
-
-    "Place one barcode, QR or printed number inside the frame." :
-
-    "Fit the full bill in the frame.";
-
-  $("snap").textContent = scan ?
-
-    "Enter manually" :
-
-    "Take Photo";
-
-  $("snap").disabled = !scan;
+    : "Bill photo";
 
 
-  $("snap").onclick = () => {
+  guide.textContent=scan
+
+    ? "Place one barcode, QR or printed number inside the frame."
+
+    : "Fit the full bill in the frame.";
+
+
+  $("snap").textContent=scan
+
+    ? "Enter manually"
+
+    : "Take Photo";
+
+
+  $("snap").disabled=!scan;
+
+
+  $("snap").onclick=()=>{
 
     if(!scan){
 
@@ -1722,13 +1752,12 @@ async function camera(scan){
 
         clearBill();
 
-        msg.textContent =
-
-          "Please retake the bill photo.";
+        msg.textContent="Please retake the bill photo.";
 
       }
 
     }
+
 
     stopCamera();
 
@@ -1739,11 +1768,12 @@ async function camera(scan){
 
   cam.showModal();
 
+
   try{
 
-    const stream =
+    const stream=await navigator.mediaDevices
 
-      await navigator.mediaDevices.getUserMedia({
+      .getUserMedia({
 
         video:{
 
@@ -1753,17 +1783,9 @@ async function camera(scan){
 
           },
 
-          width:{
+          width:{ideal:1920},
 
-            ideal:1920
-
-          },
-
-          height:{
-
-            ideal:1080
-
-          }
+          height:{ideal:1080}
 
         },
 
@@ -1772,23 +1794,25 @@ async function camera(scan){
       });
 
 
-    if(token !== session){
+    if(token!==session){
 
-      stream.getTracks()
-
-        .forEach(t=>t.stop());
+      stream.getTracks().forEach(t=>t.stop());
 
       return;
 
     }
 
-    video.srcObject = stream;
+
+    video.srcObject=stream;
 
     await video.play();
 
-    if(token !== session)return;
 
-    $("snap").disabled = false;
+    if(token!==session)return;
+
+
+    $("snap").disabled=false;
+
 
     if(scan){
 
@@ -1798,19 +1822,21 @@ async function camera(scan){
 
   }catch{
 
-    if(token !== session)return;
+    if(token!==session)return;
+
 
     stopCamera();
 
+
     if(scan){
 
-      statusLine.textContent =
+      statusLine.textContent=
 
         "Camera unavailable. Allow access or type the serial.";
 
     }else{
 
-      msg.textContent =
+      msg.textContent=
 
         "Allow camera access or use Gallery.";
 
@@ -1821,32 +1847,32 @@ async function camera(scan){
 }
 
 
-/* =====================================
-   BARCODE AND OCR LIBRARIES
-===================================== */
+/* =========================================
+   SCANNER LIBRARIES
+========================================= */
 
-const CDN = "https://cdn.jsdelivr.net/npm/";
+const CDN="https://cdn.jsdelivr.net/npm/";
 
-const ZX = CDN+"zxing-wasm@2.2.1/dist/";
+const ZX=CDN+"zxing-wasm@2.2.1/dist/";
 
-const OCR = CDN+"tesseract.js@7.0.0/dist/";
+const OCR=CDN+"tesseract.js@7.0.0/dist/";
 
 
 function load(url,integrity){
 
   return new Promise((resolve,reject)=>{
 
-    const s = document.createElement("script");
+    const s=document.createElement("script");
 
-    s.src = url;
+    s.src=url;
 
-    s.crossOrigin = "anonymous";
+    s.crossOrigin="anonymous";
 
-    s.integrity = "sha384-"+integrity;
+    s.integrity="sha384-"+integrity;
 
-    s.onload = resolve;
+    s.onload=resolve;
 
-    s.onerror = reject;
+    s.onerror=reject;
 
     document.head.append(s);
 
@@ -1854,8 +1880,6 @@ function load(url,integrity){
 
 }
 
-
-/* BARCODE READER */
 
 async function barcodeReader(){
 
@@ -1871,22 +1895,13 @@ async function barcodeReader(){
 
   }
 
-  ZXingWASM.prepareZXingModule({
-
-    overrides:{
-
-      locateFile:name=>ZX+"reader/"+name
-
-    }
-
-  });
 
   return ZXingWASM;
 
 }
 
 
-/* PRINTED TEXT OCR READER */
+/* PRINTED SERIAL OCR READER */
 
 async function textReader(token){
 
@@ -1902,9 +1917,11 @@ async function textReader(token){
 
   }
 
-  if(token !== session)return;
 
-  const w = await Tesseract.createWorker(
+  if(token!==session)return;
+
+
+  const w=await Tesseract.createWorker(
 
     "eng",
 
@@ -1916,8 +1933,7 @@ async function textReader(token){
 
       corePath:CDN+"tesseract.js-core@7.0.0",
 
-      langPath:CDN+
-        "@tesseract.js-data/eng@1.0.0/4.0.0_best_int",
+      langPath:CDN+"@tesseract.js-data/eng@1.0.0/4.0.0_best_int",
 
       errorHandler:()=>{}
 
@@ -1925,7 +1941,8 @@ async function textReader(token){
 
   );
 
-  if(token !== session){
+
+  if(token!==session){
 
     w.terminate();
 
@@ -1933,7 +1950,9 @@ async function textReader(token){
 
   }
 
-  worker = w;
+
+  worker=w;
+
 
   await w.setParameters({
 
@@ -1943,22 +1962,24 @@ async function textReader(token){
 
   });
 
+
   return w;
 
 }
 
 
-/* =====================================
-   EXTRACT SERIAL AND IMEI
-===================================== */
+/* =========================================
+   SERIAL EXTRACTION
+========================================= */
 
 function candidates(raw){
 
-  const result = new Set();
+  const result=new Set();
+
 
   function add(v){
 
-    if(v.length >= 5 && validID(v)){
+    if(v.length>=5&&validID(v)){
 
       result.add(v);
 
@@ -1966,15 +1987,18 @@ function candidates(raw){
 
   }
 
-  for(const line of key(raw)
 
-    .slice(0,1024)
+  for(
 
-    .split(/[\r\n;,?&|]+/)
+    const line of key(raw)
+
+      .slice(0,1024)
+
+      .split(/[\r\n;,?&|]+/)
 
   ){
 
-    const clean = line.trim().replace(
+    const clean=line.trim().replace(
 
       /^(?:S\/?N|SERIAL(?:\s*(?:NO\.?|NUMBER))?|IMEI(?:\s*[12])?)\s*[:=#\s]+\s*/,
 
@@ -1982,9 +2006,15 @@ function candidates(raw){
 
     );
 
+
     add(clean.replace(/\s+/g,""));
 
-    for(const x of clean.split(/[^A-Z0-9._/-]+/)){
+
+    for(
+
+      const x of clean.split(/[^A-Z0-9._/-]+/)
+
+    ){
 
       add(x);
 
@@ -1992,289 +2022,187 @@ function candidates(raw){
 
   }
 
+
   return [...result];
 
 }
 
 
-/* =====================================
-   AUTOMATIC LIVE SCANNING
-===================================== */
+/* =========================================
+   FAST SCANNER PRELOAD
+========================================= */
+
+let scanReady;
+
+
+function warmScanner(){
+
+  if(!scanReady){
+
+    scanReady=barcodeReader()
+
+      .then(async z=>{
+
+        await z.prepareZXingModule({
+
+          overrides:{
+
+            locateFile:name=>
+
+              ZX+"reader/"+name
+
+          },
+
+          fireImmediately:true
+
+        });
+
+
+        return z;
+
+      })
+
+      .catch(()=>{
+
+        scanReady=null;
+
+        return null;
+
+      });
+
+  }
+
+
+  return scanReady;
+
+}
+
+
+form.addEventListener(
+
+  "focusin",
+
+  warmScanner,
+
+  {once:true}
+
+);
+
+
+$("scan").addEventListener(
+
+  "pointerdown",
+
+  warmScanner
+
+);
+
+
+/* =========================================
+   HIGH SPEED SCANNER
+========================================= */
 
 async function scanLoop(token){
 
-  const canvas = document.createElement("canvas");
+  const live=()=>token===session&&cam.open;
 
-  const g = canvas.getContext("2d",{
+  const canvas=document.createElement("canvas");
+
+  const g=canvas.getContext("2d",{
 
     willReadFrequently:true
 
   });
 
-  const start = Date.now();
 
-  const seen = new Map();
+  const pending=new Set();
+
+  const seen=new Set();
+
+  const start=Date.now();
+
+
+  let checking=false;
+
+  let frame=0;
 
   let zx;
 
   let ocr;
 
-  let failedZX = false;
+  let reading=false;
 
-  let failedOCR = false;
+  let prev=[];
 
-  let prev = [];
+  let nextText=0;
 
-  let lastOCR = 0;
+  let started=false;
 
-  let started = false;
+  let zFailed=false;
 
-  const live = () =>
+  let tFailed=false;
 
-    token === session && cam.open;
 
+  warmScanner().then(lib=>{
 
-  /* START BARCODE ENGINE */
+    zx=lib;
 
-  barcodeReader()
+    zFailed=!lib;
 
-    .then(v=>zx=v)
+  });
 
-    .catch(()=>failedZX=true);
 
+  guide.textContent=
 
-  while(live()){
+    "Center the small square code or serial barcode.";
 
 
-    /* START PRINTED TEXT READER */
+  /* BACKGROUND PRODUCT CHECK */
 
-    if(!started && Date.now()-start > 1200){
+  async function check(ids){
 
-      started = true;
+    if(!live())return;
 
-      textReader(token)
 
-        .then(v=>ocr=v)
+    for(const x of ids){
 
-        .catch(()=>{
+      if(!seen.has(x)&&pending.size<16){
 
-          failedOCR = true;
-
-          if(live()){
-
-            guide.textContent =
-
-              "Text reader unavailable. Use barcode or enter manually.";
-
-          }
-
-        });
-
-    }
-
-
-    if(failedZX && failedOCR){
-
-      guide.textContent =
-
-        "Scanner unavailable. Enter manually.";
-
-      return;
-
-    }
-
-
-    /* ONE MINUTE CAMERA TIMEOUT */
-
-    if(Date.now()-start > 60000){
-
-      stopCamera();
-
-      statusLine.textContent =
-
-        "Scan again or enter manually.";
-
-      return;
-
-    }
-
-
-    const w = video.videoWidth;
-
-    const h = video.videoHeight;
-
-    if(!w || !h || (!zx && !ocr)){
-
-      await wait(220);
-
-      continue;
-
-    }
-
-
-    /* READ CENTER AREA */
-
-    canvas.width = Math.min(
-
-      1400,
-
-      Math.max(900,Math.round(w*.94))
-
-    );
-
-    canvas.height = Math.round(
-
-      canvas.width*h*.48/(w*.94)
-
-    );
-
-    g.drawImage(
-
-      video,
-
-      w*.03,
-
-      h*.26,
-
-      w*.94,
-
-      h*.48,
-
-      0,
-
-      0,
-
-      canvas.width,
-
-      canvas.height
-
-    );
-
-
-    let ids = [];
-
-
-    /* BARCODE AND QR SCAN */
-
-    if(zx){
-
-      try{
-
-        const codes = await zx.readBarcodes(
-
-          g.getImageData(
-
-            0,
-
-            0,
-
-            canvas.width,
-
-            canvas.height
-
-          ),
-
-          {
-
-            tryHarder:true,
-
-            maxNumberOfSymbols:6
-
-          }
-
-        );
-
-        ids = codes.flatMap(
-
-          b=>candidates(b.text)
-
-        );
-
-      }catch{
-
-        failedZX = true;
-
-        zx = null;
+        pending.add(x);
 
       }
 
     }
 
-    if(!live())return;
+
+    if(checking||!pending.size)return;
 
 
-    /* AVOID REPEATED SERVER REQUESTS */
-
-    const fresh = x =>
-
-      !seen.has(x) ||
-
-      Date.now()-seen.get(x) > 12000;
-
-    ids = ids.filter(fresh);
+    checking=true;
 
 
-    /* PRINTED SERIAL NUMBER SCAN */
+    while(live()&&pending.size){
 
-    if(
-
-      !ids.length &&
-
-      ocr &&
-
-      Date.now()-lastOCR > 700
-
-    ){
-
-      lastOCR = Date.now();
-
-      try{
-
-        const result = await ocr.recognize(canvas);
-
-        const current = candidates(
-
-          result.data.text
-
-        );
+      const batch=[...pending].slice(0,8);
 
 
-        /* REQUIRE SAME OCR READING TWICE */
+      batch.forEach(x=>{
 
-        ids = current.filter(
+        pending.delete(x);
 
-          x=>prev.includes(x) && fresh(x)
+        seen.add(x);
 
-        );
-
-        prev = current;
-
-      }catch{
-
-        failedOCR = true;
-
-        ocr = null;
-
-      }
-
-    }
-
-    if(!live())return;
+      });
 
 
-    /* MATCH WITH GOOGLE SHEET */
+      guide.textContent=batch.length===1
 
-    if(ids.length){
+        ? "Checking "+batch[0]+"…"
 
-      const batch = [
+        : "Checking product…";
 
-        ...new Set(ids)
 
-      ].slice(0,8);
-
-      guide.textContent = "Checking product…";
-
-      const r = await api({
+      const r=await api({
 
         action:"lookup",
 
@@ -2282,20 +2210,23 @@ async function scanLoop(token){
 
       });
 
+
       if(!live())return;
+
 
       if(!r.ok){
 
         stopCamera();
 
-        statusLine.textContent = r.error;
+        problem(r);
 
         return;
 
       }
 
 
-      /* AUTOMATIC MATCH FOUND */
+      showDealer(r.name);
+
 
       if(
 
@@ -2314,59 +2245,359 @@ async function scanLoop(token){
       }
 
 
-      batch.forEach(
+      guide.textContent=
 
-        x=>seen.set(x,Date.now())
-
-      );
-
-      guide.textContent =
-
-        "No match yet. Center the serial or enter manually.";
+        "No match yet. Center the S/N or type it manually.";
 
     }
 
-    await wait(260);
+
+    checking=false;
+
+  }
+
+
+  /* PRINTED SERIAL RECOGNITION */
+
+  async function readPrint(){
+
+    reading=true;
+
+
+    try{
+
+      const result=await ocr.recognize(canvas);
+
+
+      if(!live())return;
+
+
+      const lines=result.data.text
+
+        .split(/\n/)
+
+        .filter(s=>!/^\s*MODEL\b/i.test(s));
+
+
+      const marked=lines.filter(s=>
+
+        /\b(S\/?N|IMEI|SERIAL)\b/i.test(s)
+
+      );
+
+
+      const labelled=candidates(
+
+        marked.join("\n")
+
+      ).filter(x=>/\d/.test(x));
+
+
+      const ids=labelled.length
+
+        ? labelled
+
+        : candidates(
+
+            lines.join("\n")
+
+          ).filter(x=>/\d/.test(x));
+
+
+      check(
+
+        ids.filter(x=>prev.includes(x))
+
+      );
+
+
+      prev=ids;
+
+    }catch{
+
+      tFailed=true;
+
+      ocr=null;
+
+    }finally{
+
+      reading=false;
+
+      nextText=Date.now()+140;
+
+    }
+
+  }
+
+
+  /* CONTINUOUS SCANNING */
+
+  while(live()){
+
+    const elapsed=Date.now()-start;
+
+
+    if(elapsed>60000){
+
+      stopCamera();
+
+      statusLine.textContent=
+
+        "Scan again or type the number.";
+
+      return;
+
+    }
+
+
+    if(
+
+      !started &&
+
+      (zFailed||elapsed>300) &&
+
+      (!checking||elapsed>1100)
+
+    ){
+
+      started=true;
+
+      textReader(token)
+
+        .then(w=>ocr=w)
+
+        .catch(()=>tFailed=true);
+
+    }
+
+
+    if(zFailed&&tFailed){
+
+      stopCamera();
+
+      statusLine.textContent=
+
+        "Please enter the number manually.";
+
+      return;
+
+    }
+
+
+    const w=video.videoWidth;
+
+    const h=video.videoHeight;
+
+
+    if(!w||!h||(!zx&&!ocr)){
+
+      await wait(45);
+
+      continue;
+
+    }
+
+
+    const textDue=
+
+      ocr &&
+
+      !reading &&
+
+      Date.now()>=nextText;
+
+
+    const deep=
+
+      (++frame%4===0)||!!textDue;
+
+
+    const width=deep
+
+      ? Math.min(
+
+          1400,
+
+          Math.max(950,Math.round(w*.94))
+
+        )
+
+      : Math.min(
+
+          720,
+
+          Math.round(w*.94)
+
+        );
+
+
+    const height=Math.round(
+
+      width*h*.48/(w*.94)
+
+    );
+
+
+    if(
+
+      canvas.width!==width ||
+
+      canvas.height!==height
+
+    ){
+
+      canvas.width=width;
+
+      canvas.height=height;
+
+    }
+
+
+    g.drawImage(
+
+      video,
+
+      w*.03,
+
+      h*.26,
+
+      w*.94,
+
+      h*.48,
+
+      0,
+
+      0,
+
+      width,
+
+      height
+
+    );
+
+
+    /* BARCODE AND DATA MATRIX */
+
+    if(zx){
+
+      try{
+
+        const opts={
+
+          tryHarder:true,
+
+          maxNumberOfSymbols:6
+
+        };
+
+
+        if(!deep){
+
+          opts.formats=[
+
+            "DataMatrix",
+
+            "QRCode",
+
+            "Code128",
+
+            "Code39"
+
+          ];
+
+        }
+
+
+        const codes=await zx.readBarcodes(
+
+          g.getImageData(
+
+            0,
+
+            0,
+
+            width,
+
+            height
+
+          ),
+
+          opts
+
+        );
+
+
+        if(!live())return;
+
+
+        check(
+
+          codes.flatMap(b=>
+
+            candidates(b.text)
+
+          )
+
+        );
+
+      }catch{
+
+        zx=null;
+
+        zFailed=true;
+
+      }
+
+    }
+
+
+    if(textDue&&live()){
+
+      readPrint();
+
+    }
+
+
+    await wait(90);
 
   }
 
 }
 
 
-/* =====================================
-   SCRATCH CARD RESPONSE VALIDATION
-===================================== */
+/* =========================================
+   SCRATCH CARD VALIDATION
+========================================= */
 
 function valid(r){
 
-  return (
+  return r?.ok===true &&
 
-    r?.ok === true &&
-
-    r.version === 3 &&
+    [3,4].includes(r.version) &&
 
     Number.isFinite(r.reward) &&
 
-    r.reward > 0 &&
+    r.reward>0 &&
 
-    /^SIV(-[A-F0-9]{4}){3}$/.test(r.coupon)
-
-  );
+    /^SIV(-[A-F0-9]{4}){3}$/.test(r.coupon);
 
 }
 
 
-/* =====================================
-   SHOW SCRATCH CARD
-===================================== */
-
 function showCard(show){
 
-  form.hidden = show;
+  form.hidden=show;
 
-  $("card").hidden = !show;
+  $("card").hidden=!show;
 
-  document.body.classList.toggle("won",show);
+  document.body.classList.toggle(
+
+    "won",
+
+    show
+
+  );
+
 
   $("panel").scrollIntoView({
 
@@ -2400,29 +2631,32 @@ function remember(){
 }
 
 
-/* =====================================
-   CREATE SCRATCH SURFACE
-===================================== */
+/* =========================================
+   CREATE SCRATCH CARD
+========================================= */
 
 function start(result,revealed=false){
 
-  active = null;
+  active=null;
 
-  cleared = false;
+  cleared=false;
 
-  receipt = result;
+  receipt=result;
 
-  $("title").textContent = "Scratch & Win";
 
-  $("actions").hidden = true;
+  $("title").textContent="Scratch & Win";
 
-  $("prize").hidden = true;
+  $("actions").hidden=true;
 
-  $("hint").textContent = "";
+  $("prize").hidden=true;
 
-  foil.hidden = false;
+  $("hint").textContent="";
+
+  foil.hidden=false;
+
 
   showCard(true);
+
 
   if(revealed){
 
@@ -2432,15 +2666,19 @@ function start(result,revealed=false){
 
   }
 
+
   remember();
 
-  ctx.globalCompositeOperation = "source-over";
 
-  const g = ctx.createLinearGradient(
+  ctx.globalCompositeOperation="source-over";
+
+
+  const g=ctx.createLinearGradient(
 
     0,0,600,330
 
   );
+
 
   [
 
@@ -2456,29 +2694,31 @@ function start(result,revealed=false){
 
   ].forEach((v,i)=>g.addColorStop(i/4,v));
 
-  ctx.fillStyle = g;
+
+  ctx.fillStyle=g;
 
   ctx.fillRect(0,0,600,330);
 
-  ctx.strokeStyle = "#467db6";
+  ctx.strokeStyle="#467db6";
 
   ctx.setLineDash([8,7]);
 
-  ctx.lineWidth = 2;
+  ctx.lineWidth=2;
 
   ctx.strokeRect(18,18,564,294);
 
   ctx.setLineDash([]);
 
-  ctx.textAlign = "center";
+  ctx.textAlign="center";
 
-  ctx.font = "bold italic 46px Arial";
+  ctx.font="bold italic 46px Arial";
 
-  ctx.fillStyle = "#062864";
+  ctx.fillStyle="#062864";
 
   ctx.fillText("Scratch here",300,180);
 
-  ctx.globalCompositeOperation = "destination-out";
+  ctx.globalCompositeOperation="destination-out";
+
 
   foil.focus({
 
@@ -2489,35 +2729,36 @@ function start(result,revealed=false){
 }
 
 
-/* =====================================
-   TOUCH SCRATCH
-===================================== */
+/* SCRATCH MOVEMENT */
 
-let checked = 0;
+let checked=0;
+
 
 function draw(e){
 
-  const r = foil.getBoundingClientRect();
+  const r=foil.getBoundingClientRect();
 
-  const x = (e.clientX-r.left)*600/r.width;
+  const x=(e.clientX-r.left)*600/r.width;
 
-  const y = (e.clientY-r.top)*330/r.height;
+  const y=(e.clientY-r.top)*330/r.height;
 
-  ctx.lineWidth = 68;
 
-  ctx.lineCap = "round";
+  ctx.lineWidth=68;
+
+  ctx.lineCap="round";
 
   ctx.beginPath();
 
-  ctx.moveTo(...(last || [x,y]));
+  ctx.moveTo(...(last||[x,y]));
 
   ctx.lineTo(x,y);
 
   ctx.stroke();
 
-  last = [x,y];
+  last=[x,y];
 
-  if(performance.now()-checked > 95){
+
+  if(performance.now()-checked>95){
 
     checkScratch();
 
@@ -2526,17 +2767,13 @@ function draw(e){
 }
 
 
-foil.onpointerdown = e => {
+foil.onpointerdown=e=>{
 
-  if(active != null || cleared || !receipt){
+  if(active!=null||cleared||!receipt)return;
 
-    return;
+  active=e.pointerId;
 
-  }
-
-  active = e.pointerId;
-
-  last = null;
+  last=null;
 
   foil.setPointerCapture(active);
 
@@ -2545,9 +2782,9 @@ foil.onpointerdown = e => {
 };
 
 
-foil.onpointermove = e => {
+foil.onpointermove=e=>{
 
-  if(active === e.pointerId){
+  if(active===e.pointerId){
 
     draw(e);
 
@@ -2556,9 +2793,9 @@ foil.onpointermove = e => {
 };
 
 
-foil.onlostpointercapture = () => {
+foil.onlostpointercapture=()=>{
 
-  active = null;
+  active=null;
 
   checkScratch();
 
@@ -2567,21 +2804,25 @@ foil.onlostpointercapture = () => {
 
 function checkScratch(){
 
-  if(cleared || !receipt)return;
+  if(cleared||!receipt)return;
 
-  checked = performance.now();
 
-  const pixels = ctx.getImageData(
+  checked=performance.now();
+
+
+  const pixels=ctx.getImageData(
 
     0,0,600,330
 
   ).data;
 
-  let removed = 0;
+
+  let removed=0;
+
 
   for(let i=3;i<pixels.length;i+=16){
 
-    if(pixels[i] < 128){
+    if(pixels[i]<128){
 
       removed++;
 
@@ -2589,7 +2830,8 @@ function checkScratch(){
 
   }
 
-  if(removed > 14850){
+
+  if(removed>14850){
 
     finish();
 
@@ -2598,9 +2840,9 @@ function checkScratch(){
 }
 
 
-foil.onkeydown = e => {
+foil.onkeydown=e=>{
 
-  if(e.key === "Enter" || e.key === " "){
+  if(e.key==="Enter"||e.key===" "){
 
     e.preventDefault();
 
@@ -2611,43 +2853,52 @@ foil.onkeydown = e => {
 };
 
 
-/* =====================================
-   REVEAL REWARD
-===================================== */
+/* =========================================
+   REVEAL COUPON
+========================================= */
 
 function finish(animate=true){
 
-  if(cleared || !receipt)return;
+  if(cleared||!receipt)return;
 
-  cleared = true;
 
-  active = null;
+  cleared=true;
 
-  foil.hidden = true;
+  active=null;
 
-  $("title").textContent = "Coupon revealed!";
+  foil.hidden=true;
 
-  $("amountWon").textContent =
+
+  $("title").textContent="Coupon revealed!";
+
+
+  $("amountWon").textContent=
 
     "₹"+receipt.reward.toLocaleString("en-IN");
 
-  $("coupon").textContent = receipt.coupon;
 
-  $("hint").textContent =
+  $("coupon").textContent=receipt.coupon;
+
+
+  $("hint").textContent=
 
     "Take a screenshot of your amount and coupon code.";
 
-  $("prize").hidden = false;
 
-  $("actions").hidden = false;
+  $("prize").hidden=false;
+
+  $("actions").hidden=false;
+
 
   remember();
+
 
   $("panel").scrollIntoView({
 
     block:"center"
 
   });
+
 
   if(animate){
 
@@ -2658,16 +2909,18 @@ function finish(animate=true){
 }
 
 
-/* =====================================
-   FULL SCREEN CELEBRATION
-===================================== */
+/* =========================================
+   FULL SCREEN WINNING ANIMATION
+========================================= */
 
 function celebrate(){
 
   if(
 
     matchMedia(
+
       "(prefers-reduced-motion: reduce)"
+
     ).matches
 
   ){
@@ -2676,29 +2929,34 @@ function celebrate(){
 
   }
 
+
   $("burst")?.remove();
 
-  const layer = document.createElement("canvas");
 
-  layer.id = "burst";
+  const layer=document.createElement("canvas");
+
+  layer.id="burst";
 
   layer.setAttribute("aria-hidden","true");
 
-  const w = layer.width = innerWidth;
 
-  const h = layer.height = innerHeight;
+  const w=layer.width=innerWidth;
 
-  const c = layer.getContext("2d");
+  const h=layer.height=innerHeight;
+
+  const c=layer.getContext("2d");
+
 
   document.body.append(layer);
 
-  const colors = [
+
+  const colors=[
 
     "#ffcf35",
 
     "#42deff",
 
-    "#fff",
+    "#ffffff",
 
     "#ffa83b",
 
@@ -2709,13 +2967,9 @@ function celebrate(){
   ];
 
 
-  const bits = Array.from(
+  const bits=Array.from(
 
-    {
-
-      length:w<600 ? 90 : 160
-
-    },
+    {length:w<600?90:160},
 
     (_,i)=>({
 
@@ -2737,16 +2991,19 @@ function celebrate(){
 
   );
 
-  const since = performance.now();
+
+  const since=performance.now();
+
 
   setTimeout(()=>layer.remove(),1000);
 
 
   function frame(){
 
-    const t = (performance.now()-since)/1000;
+    const t=(performance.now()-since)/1000;
 
-    if(t >= 1 || !layer.isConnected){
+
+    if(t>=1||!layer.isConnected){
 
       layer.remove();
 
@@ -2754,30 +3011,18 @@ function celebrate(){
 
     }
 
+
     c.clearRect(0,0,w,h);
 
-    c.globalAlpha = Math.min(
-
-      1,
-
-      (1-t)*3.5
-
-    );
+    c.globalAlpha=Math.min(1,(1-t)*3.5);
 
 
     for(const b of bits){
 
-      const x = w*(
+      const x=w*(b.side?-b.vx*t+1:b.vx*t);
 
-        b.side ? -b.vx*t+1 : b.vx*t
+      const y=h*(b.y-b.vy*t+1.38*t*t);
 
-      );
-
-      const y = h*(
-
-        b.y-b.vy*t+1.38*t*t
-
-      );
 
       c.save();
 
@@ -2785,7 +3030,8 @@ function celebrate(){
 
       c.rotate(b.spin*t);
 
-      c.fillStyle = b.color;
+      c.fillStyle=b.color;
+
 
       c.fillRect(
 
@@ -2799,58 +3045,52 @@ function celebrate(){
 
       );
 
+
       c.restore();
 
     }
 
 
+    /* FIREWORKS */
+
     for(let k=0;k<3;k++){
 
-      const u = (t-k*.1)/.72;
+      const u=(t-k*.1)/.72;
 
-      if(u<0 || u>1)continue;
+      if(u<0||u>1)continue;
 
-      const x = w*[.18,.82,.5][k];
 
-      const y = h*[.3,.26,.14][k];
+      const x=w*[.18,.82,.5][k];
 
-      const r = Math.min(w,h)*.27*(
+      const y=h*[.3,.26,.14][k];
 
-        1-(1-u)**3
 
-      );
+      const r=
 
-      c.globalAlpha = 1-u;
+        Math.min(w,h)*.27*(1-(1-u)**3);
 
-      c.lineWidth = 2.5;
+
+      c.globalAlpha=1-u;
+
+      c.lineWidth=2.5;
+
 
       for(let i=0;i<28;i++){
 
-        const a = Math.PI*i/14;
+        const a=Math.PI*i/14;
 
-        const dx = Math.cos(a)*r;
+        const dx=Math.cos(a)*r;
 
-        const dy = Math.sin(a)*r;
+        const dy=Math.sin(a)*r;
 
-        c.strokeStyle = colors[i%6];
+
+        c.strokeStyle=colors[i%6];
 
         c.beginPath();
 
-        c.moveTo(
+        c.moveTo(x+dx*.74,y+dy*.74);
 
-          x+dx*.74,
-
-          y+dy*.74
-
-        );
-
-        c.lineTo(
-
-          x+dx,
-
-          y+dy
-
-        );
+        c.lineTo(x+dx,y+dy);
 
         c.stroke();
 
@@ -2858,88 +3098,95 @@ function celebrate(){
 
     }
 
+
     requestAnimationFrame(frame);
 
   }
+
 
   frame();
 
 }
 
 
-/* =====================================
+/* =========================================
    FINAL FORM SUBMISSION
-===================================== */
+========================================= */
 
-form.onsubmit = async e => {
+form.onsubmit=async e=>{
 
   e.preventDefault();
 
-  if(busy || receipt || blocked){
 
-    return;
+  if(busy||receipt||blocked)return;
 
-  }
-
-
-  /* REQUIRE VERIFIED PRODUCT */
 
   if(
 
     !product ||
 
-    product.dealer !== dealer.value.trim() ||
+    product.dealer!==dealer.value.trim() ||
 
-    key(sn.value) !== key(product.serial)
+    key(sn.value)!==key(product.serial)
 
   ){
 
     await manual();
 
+
     if(product){
 
-      msg.textContent =
+      msg.textContent=
 
         "Check the model, then submit again.";
 
     }
 
-    return;
-
-  }
-
-
-  /* CHECK BILL AMOUNT */
-
-  if(!(Number($("amount").value)>0)){
-
-    msg.textContent = "Check the bill amount.";
 
     return;
 
   }
 
 
-  /* CHECK BILL PHOTO */
+  if(!(+($("amount").value)>0)){
+
+    msg.textContent="Check the bill amount.";
+
+    return;
+
+  }
+
 
   if(!invoice){
 
-    msg.textContent =
-
-      "Please upload the bill photo.";
+    msg.textContent="Please upload the bill photo.";
 
     return;
 
   }
 
 
-  /* PREPARE DATA */
+  const customer=$("customer").value.trim();
 
-  const data = {
+
+  if(!/^\p{L}/u.test(customer)){
+
+    $("customer").focus();
+
+    msg.textContent="Enter customer name.";
+
+    return;
+
+  }
+
+
+  const data={
 
     action:"submit",
 
     rid,
+
+    customer,
 
     mobile:$("mobile").value,
 
@@ -2956,19 +3203,16 @@ form.onsubmit = async e => {
   };
 
 
-  msg.textContent = "";
+  msg.textContent="";
 
   lock(true);
 
-  $("loading").hidden = false;
+  $("loading").hidden=false;
 
 
   try{
 
-
-    /* SAVE AND PLAY ANIMATION */
-
-    const [r] = await Promise.all([
+    const [r]=await Promise.all([
 
       api(data),
 
@@ -2977,13 +3221,19 @@ form.onsubmit = async e => {
     ]);
 
 
-    /* CHECK SUCCESSFUL SAVE */
-
     if(!valid(r)){
 
-      msg.textContent = r.error ||
+      if(r.tag){
 
-        "Save not confirmed. Please retry.";
+        return problem(r);
+
+      }
+
+
+      msg.textContent=
+
+        r.error||"Save not confirmed. Please retry.";
+
 
       msg.scrollIntoView({
 
@@ -2991,37 +3241,26 @@ form.onsubmit = async e => {
 
       });
 
+
       return;
 
     }
 
 
-    /* RESET FORM */
-
     form.reset();
+
+    showDealer();
 
     clearMatch();
 
     clearBill();
 
 
-    /* OPEN SCRATCH CARD */
-
-    start({
-
-      ok:true,
-
-      version:3,
-
-      reward:r.reward,
-
-      coupon:r.coupon
-
-    });
+    start(r);
 
   }finally{
 
-    $("loading").hidden = true;
+    $("loading").hidden=true;
 
     lock(false);
 
@@ -3030,11 +3269,11 @@ form.onsubmit = async e => {
 };
 
 
-/* =====================================
+/* =========================================
    COPY COUPON
-===================================== */
+========================================= */
 
-$("copy").onclick = async () => {
+$("copy").onclick=async()=>{
 
   try{
 
@@ -3044,11 +3283,12 @@ $("copy").onclick = async () => {
 
     );
 
-    $("copy").textContent = "Copied!";
+
+    $("copy").textContent="Copied!";
 
   }catch{
 
-    $("hint").textContent =
+    $("hint").textContent=
 
       "Long press the code to copy it.";
 
@@ -3057,11 +3297,9 @@ $("copy").onclick = async () => {
 };
 
 
-/* =====================================
-   NEW ENTRY
-===================================== */
+/* NEW ENTRY */
 
-$("again").onclick = () => {
+$("again").onclick=()=>{
 
   try{
 
@@ -3069,11 +3307,12 @@ $("again").onclick = () => {
 
   }catch{}
 
-  receipt = null;
 
-  rid = crypto.randomUUID();
+  receipt=null;
 
-  $("copy").textContent = "Copy Code";
+  rid=crypto.randomUUID();
+
+  $("copy").textContent="Copy Code";
 
   showCard(false);
 
@@ -3082,17 +3321,16 @@ $("again").onclick = () => {
 };
 
 
-/* =====================================
-   RESTORE COUPON AFTER REFRESH
-===================================== */
+/* RESTORE SCRATCH CARD AFTER REFRESH */
 
 try{
 
-  const saved = JSON.parse(
+  const saved=JSON.parse(
 
     sessionStorage.getItem(KEY)
 
   );
+
 
   if(valid(saved?.receipt)){
 
@@ -3100,7 +3338,7 @@ try{
 
       saved.receipt,
 
-      saved.cleared === true
+      saved.cleared===true
 
     );
 
